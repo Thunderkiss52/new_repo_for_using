@@ -4,10 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CryptoDropKit — Zero-Fee Self-Hosted Crypto Checkout for Digital Products</title>
-<meta name="description" content="Sell digital products directly for USDT (TRC20), USDC (Base/Polygon), and BTC with 0% platform fees, no KYC, replay-protected on-chain verification, and zero-dependency Python + Cloudflare Worker code.">
-<meta property="og:title" content="CryptoDropKit — Zero-Fee Self-Hosted Crypto Storefront">
-<meta property="og:description" content="Self-hosted Python + SQLite + Cloudflare Worker crypto payment verifier & gated download server. Direct wallet-to-wallet settlement.">
+<meta name="description" content="Sell digital products directly for USDT (TRC20), USDC (Base/Polygon), and BTC with 0% platform fees, no KYC, replay-protected on-chain verification, and zero-dependency Python + Cloudflare Worker code. Starter $29 / Pro $49.">
+<link rel="canonical" href="https://thunderkiss52.github.io/new_repo_for_using/">
+<meta property="og:title" content="CryptoDropKit — Zero-Fee Self-Hosted Crypto Checkout ($29 / $49)">
+<meta property="og:description" content="Self-hosted Python + SQLite + Cloudflare Worker crypto payment verifier &amp; gated download server. Instant on-chain delivery. Direct wallet-to-wallet settlement.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://thunderkiss52.github.io/new_repo_for_using/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CryptoDropKit — Zero-Fee Self-Hosted Crypto Checkout">
+<meta name="twitter:description" content="Accept USDT (TRC20), USDC (Base/Polygon), and BTC with 0% fees and strict contract verification. Starter $29 / Pro $49 one-time.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CryptoDropKit",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux, macOS, Windows, Docker, Cloudflare Workers",
+  "description": "Zero-dependency self-hosted crypto checkout server and on-chain payment verifier for USDT (TRC20), USDC (Base/Polygon), and BTC.",
+  "url": "https://thunderkiss52.github.io/new_repo_for_using/",
+  "offers": [
+    { "@type": "Offer", "name": "Starter Pack", "price": "29", "priceCurrency": "USD" },
+    { "@type": "Offer", "name": "Pro Bundle", "price": "49", "priceCurrency": "USD" }
+  ]
+}
+</script>
 <style>
 :root{
   --bg:#090b10;--panel:#11151e;--panel2:#151b27;--line:#222a3a;
@@ -16,74 +36,101 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif;background:radial-gradient(1200px 500px at 50% -10%,rgba(59,130,246,.16),transparent 60%),var(--bg);color:var(--fg);line-height:1.6}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif;background:radial-gradient(1200px 520px at 50% -10%,rgba(59,130,246,.18),transparent 62%),var(--bg);color:var(--fg);line-height:1.6}
 a{color:var(--cyan);text-decoration:none}
 a:hover{text-decoration:underline}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
-.brand{font-weight:700;font-size:1.1rem;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:1.1rem;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .brand-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--cyan));display:inline-block}
-.nav-links{display:flex;gap:18px;font-size:.92rem;color:var(--muted)}
+.nav-right{display:flex;align-items:center;gap:16px}
+.nav-links{display:flex;gap:18px;font-size:.9rem;color:var(--muted)}
 .nav-links a{color:var(--muted)}
 .nav-links a:hover{color:var(--fg);text-decoration:none}
-header{padding:64px 0 40px;text-align:center}
-.pill{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.82rem;color:var(--cyan);margin-bottom:20px}
-h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.03em;max-width:860px;margin:0 auto 18px}
+.lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.lang-btn{padding:5px 10px;font-size:.78rem;font-weight:700;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.lang-btn.active{background:var(--accent);color:#fff}
+header{padding:56px 0 34px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.82rem;color:var(--cyan);margin-bottom:18px}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--warn);display:inline-block;flex-shrink:0}
+.status-dot.online{background:var(--ok);box-shadow:0 0 0 3px rgba(34,197,94,.2)}
+.status-dot.offline{background:var(--warn)}
+h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.08;letter-spacing:-.03em;max-width:880px;margin:0 auto 16px}
 .grad{background:linear-gradient(120deg,#fff 20%,var(--cyan) 90%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.lead{font-size:1.12rem;color:var(--muted);max-width:680px;margin:0 auto 28px}
+.lead{font-size:1.1rem;color:var(--muted);max-width:700px;margin:0 auto 26px}
 .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .12s,opacity .12s}
-.btn:hover{transform:translateY(-1px)}
-.btn-primary{background:linear-gradient(135deg,var(--accent),#06b6d4);color:#fff}
+.btn:hover{transform:translateY(-1px);text-decoration:none}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#06b6d4);color:#fff;box-shadow:0 8px 24px rgba(59,130,246,.22)}
 .btn-ghost{background:var(--panel);border-color:var(--line);color:var(--fg)}
-.btn-sm{padding:8px 14px;font-size:.85rem;border-radius:8px}
-section{padding:52px 0}
+.btn-ok{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff}
+.btn-sm{padding:7px 13px;font-size:.83rem;border-radius:8px}
+.proof-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:34px auto 0;max-width:960px}
+.proof-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:center}
+.proof-item strong{display:block;font-size:1.15rem;color:#fff;letter-spacing:-.01em}
+.proof-item span{font-size:.8rem;color:var(--muted)}
+section{padding:48px 0}
 h2{font-size:1.7rem;letter-spacing:-.02em;margin-bottom:10px;text-align:center}
-.sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 28px;font-size:.96rem}
-.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.sub{text-align:center;color:var(--muted);max-width:660px;margin:0 auto 26px;font-size:.96rem}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:18px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
-.card h3{font-size:1.05rem;margin-bottom:8px}
-.card p{color:var(--muted);font-size:.93rem}
-.code-box{font-family:var(--mono);font-size:.83rem;background:#07090d;border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;color:#d6e0f0;line-height:1.6;white-space:pre}
+.card h3{font-size:1.04rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.92rem}
+.code-box{font-family:var(--mono);font-size:.82rem;background:#07090d;border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;color:#d6e0f0;line-height:1.58;white-space:pre}
 .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:560px}
+table{width:100%;border-collapse:collapse;font-size:.91rem;min-width:560px}
 th,td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:left}
 tr:last-child td{border-bottom:none}
 th{color:var(--muted);font-weight:600;background:var(--panel2)}
 .yes{color:var(--ok);font-weight:600}
 .warn{color:var(--warn)}
-.plan{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column}
-.plan.pop{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 18px 40px rgba(59,130,246,.12)}
-.badge{display:inline-block;align-self:flex-start;font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(59,130,246,.18);color:var(--cyan);margin-bottom:10px}
-.price{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;margin:6px 0}
-.price span{font-size:.95rem;font-weight:400;color:var(--muted)}
-.plan ul{list-style:none;margin:16px 0 22px;flex:1}
-.plan li{padding:5px 0 5px 20px;color:var(--muted);font-size:.91rem;position:relative;overflow-wrap:anywhere}
-.plan li::before{content:"✓";color:var(--ok);font-weight:700;position:absolute;left:0;top:5px}
-.validator{display:grid;grid-template-columns:160px 1fr auto;gap:10px;align-items:center}
-@media(max-width:680px){.validator{grid-template-columns:1fr}.nav-links{display:none}}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column}
+.plan.pop{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 18px 44px rgba(59,130,246,.16)}
+.badge{display:inline-block;align-self:flex-start;font-size:.73rem;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(59,130,246,.18);color:var(--cyan);margin-bottom:10px}
+.badge.green{background:rgba(34,197,94,.16);color:#86efac}
+.price{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;margin:4px 0}
+.price span{font-size:.94rem;font-weight:400;color:var(--muted)}
+.plan-note{font-size:.82rem;color:#86efac;margin-bottom:4px}
+.plan ul{list-style:none;margin:14px 0 22px;flex:1}
+.plan li{padding:5px 0 5px 20px;color:var(--muted);font-size:.9rem;position:relative;overflow-wrap:anywhere}
+.plan li::before{content:"\2713";color:var(--ok);font-weight:700;position:absolute;left:0;top:5px}
+.validator{display:grid;grid-template-columns:165px 1fr auto;gap:10px;align-items:center}
+@media(max-width:720px){.validator{grid-template-columns:1fr}.nav-links{display:none}.pay-grid{grid-template-columns:1fr!important}.qr-wrap{margin:0 auto}.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{text-align:center;font-size:.8rem;padding:9px 8px}}
 input,select,textarea{width:100%;padding:11px 13px;border-radius:9px;border:1px solid var(--line);background:#07090d;color:var(--fg);font-size:.93rem;font-family:inherit}
-input.mono,textarea.mono{font-family:var(--mono);font-size:.86rem}
+input.mono,textarea.mono{font-family:var(--mono);font-size:.85rem}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
-.status{margin-top:14px;padding:12px 15px;border-radius:10px;font-size:.9rem;border:1px solid var(--line);background:var(--panel2);word-break:break-word}
-.status.ok{border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.08);color:#86efac}
-.status.err{border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.08);color:#fca5a5}
+.status{margin-top:14px;padding:13px 15px;border-radius:10px;font-size:.9rem;border:1px solid var(--line);background:var(--panel2);word-break:break-word}
+.status.ok{border-color:rgba(34,197,94,.55);background:rgba(34,197,94,.09);color:#bbf7d0}
+.status.err{border-color:rgba(239,68,68,.55);background:rgba(239,68,68,.09);color:#fecaca}
 .status.info{border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.08);color:#fde68a}
 .hidden{display:none!important}
-.checkout{background:linear-gradient(180deg,rgba(59,130,246,.07),transparent 45%),var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:26px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-.tab{padding:9px 14px;border-radius:9px;background:#0a0d14;border:1px solid var(--line);color:var(--muted);cursor:pointer;font-weight:600;font-size:.86rem}
+.checkout{background:linear-gradient(180deg,rgba(59,130,246,.08),transparent 42%),var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:28px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:16px 0 18px}
+.step-box{background:#0a0e16;border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:.83rem;color:var(--muted)}
+.step-box strong{color:#fff;display:block;font-size:.85rem;margin-bottom:2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tab{padding:9px 14px;border-radius:9px;background:#0a0d14;border:1px solid var(--line);color:var(--muted);cursor:pointer;font-weight:600;font-size:.85rem}
 .tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
-.addr-box{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#07090d;border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-top:10px}
-.addr-box code{font-family:var(--mono);font-size:.86rem;flex:1;min-width:220px;word-break:break-all;color:#fff}
-.meta{font-size:.83rem;color:var(--muted);margin-top:8px;word-break:break-all}
-.meta code{font-family:var(--mono);color:#cbd5e1}
+.pay-grid{display:grid;grid-template-columns:168px 1fr;gap:18px;align-items:center;background:#07090d;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:10px}
+.qr-wrap{width:168px;height:168px;background:#fff;border-radius:10px;padding:6px;display:flex;align-items:center;justify-content:center}
+.qr-wrap svg{width:100%;height:100%;display:block}
+.pay-info{min-width:0}
+.pay-label{font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+.addr-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.addr-row code{font-family:var(--mono);font-size:.85rem;color:#fff;word-break:break-all;background:#111622;padding:7px 10px;border-radius:8px;border:1px solid var(--line);flex:1;min-width:200px}
+.amt-pill{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.32);border-radius:9px;padding:7px 12px;font-size:.92rem;color:#e0f2fe;margin-bottom:8px}
+.meta{font-size:.82rem;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+.meta code{font-family:var(--mono);color:#cbd5e1;word-break:break-all}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:680px){.two-col{grid-template-columns:1fr}}
+.backend-bar{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#0b0f18;color:var(--muted)}
+.dl-card{margin-top:14px;padding:16px;border-radius:12px;border:1px solid rgba(34,197,94,.5);background:rgba(34,197,94,.08)}
 .faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
 .faq summary{font-weight:600;cursor:pointer}
 .faq p{color:var(--muted);font-size:.92rem;margin-top:8px}
-footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem;text-align:center}
+footer{padding:34px 0 46px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem;text-align:center}
 .spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.25);border-top-color:var(--cyan);border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle;margin-right:6px}
 @keyframes sp{to{transform:rotate(360deg)}}
 </style>
@@ -92,29 +139,43 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
 <div class="wrap">
   <nav>
     <div class="brand"><span class="brand-dot"></span> CryptoDropKit</div>
-    <div class="nav-links">
-      <a href="#demo">Live Validator</a>
-      <a href="#compare">Compare</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#checkout">Checkout</a>
-      <a href="free/README.md">Free OSS</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#demo" data-i18n="nav_validator">Validator</a>
+        <a href="#inside" data-i18n="nav_inside">What's Inside</a>
+        <a href="#compare" data-i18n="nav_compare">Compare</a>
+        <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+        <a href="https://github.com/Thunderkiss52/new_repo_for_using/tree/main/free" target="_blank" rel="noopener" data-i18n="nav_oss">Free OSS</a>
+      </div>
+      <div class="lang-toggle" aria-label="Language switcher">
+        <button class="lang-btn active" type="button" id="langEn" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" type="button" id="langRu" onclick="setLang('ru')">RU</button>
+      </div>
     </div>
   </nav>
 
   <header>
-    <div class="pill">Open-Core · Zero-Dependency Python · Cloudflare Worker</div>
-    <h1><span class="grad">Accept Crypto for Digital Products.</span><br>0% Fees. Zero Custody.</h1>
-    <p class="lead">Ship a self-hosted crypto checkout &amp; gated download server in minutes. Direct wallet-to-wallet settlement in <strong>USDT (TRC20)</strong>, <strong>USDC (Base / Polygon)</strong>, and <strong>BTC</strong> with real contract-level on-chain verification and SQLite replay protection.</p>
+    <div class="pill"><span id="heroDot" class="status-dot"></span><span id="heroStatusText" data-i18n="pill_text">v1.0 Launch · Zero-Dependency Python + Cloudflare Worker</span></div>
+    <h1 data-i18n="hero_title"><span class="grad">Accept Crypto for Digital Products.</span><br>0% Fees. Instant Delivery.</h1>
+    <p class="lead" data-i18n="hero_lead">Self-hosted checkout &amp; gated download server for ZIP archives, templates, and CLI tools. Accept <strong>USDT (TRC20)</strong>, <strong>USDC (Base / Polygon)</strong>, and <strong>BTC</strong> directly into your own wallet with real contract-level verification and atomic SQLite replay protection.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#pricing">Get Starter ($29) / Pro ($49)</a>
-      <a class="btn btn-ghost" href="free/verify_address.py">Inspect Free OSS Code</a>
-      <a class="btn btn-ghost" href="#demo">Try Live Validator</a>
+      <button class="btn btn-primary" type="button" onclick="selectPlan('pro')" data-i18n="cta_pro">Get Pro Bundle — $49</button>
+      <button class="btn btn-ghost" type="button" onclick="selectPlan('starter')" data-i18n="cta_starter">Starter Pack — $29</button>
+      <a class="btn btn-ghost" href="https://github.com/Thunderkiss52/new_repo_for_using/blob/main/free/verify_address.py" target="_blank" rel="noopener" data-i18n="cta_oss">Inspect Free OSS Code ↗</a>
+    </div>
+
+    <div class="proof-strip">
+      <div class="proof-item"><strong>0%</strong><span data-i18n="p1">Platform fees forever</span></div>
+      <div class="proof-item"><strong>10 / 10</strong><span data-i18n="p2">Automated security tests OK</span></div>
+      <div class="proof-item"><strong>0 pip deps</strong><span data-i18n="p3">Pure Python 3.10+ stdlib</span></div>
+      <div class="proof-item"><strong>4 Rails</strong><span data-i18n="p4">TRC20 · Base · Polygon · BTC</span></div>
+      <div class="proof-item"><strong>24h HMAC</strong><span data-i18n="p5">Instant signed ZIP download</span></div>
     </div>
   </header>
 
   <section id="demo">
-    <h2>Live Multi-Chain Address Validator</h2>
-    <p class="sub">Runs 100% locally in your browser using Web Crypto SHA-256 Base58Check verification (matching our open-source Python CLI).</p>
+    <h2 data-i18n="val_title">Live Multi-Chain Address Validator</h2>
+    <p class="sub" data-i18n="val_sub">Runs 100% locally in your browser via Web Crypto SHA-256 Base58Check verification — matching our open-source Python CLI.</p>
     <div class="card">
       <div class="validator">
         <select id="valChain" aria-label="Blockchain">
@@ -123,89 +184,137 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
           <option value="evm">EVM (Base / Polygon / ETH)</option>
         </select>
         <input id="valAddr" class="mono" type="text" placeholder="Paste address to verify Base58Check / Bech32 / hex format..." value="TVKhVMTwDtjMucZCJRpgsnijCSrhn18ACm">
-        <button class="btn btn-primary" type="button" onclick="runAddressCheck()">Validate</button>
+        <button class="btn btn-primary" type="button" onclick="runAddressCheck()" data-i18n="val_btn">Validate</button>
       </div>
       <div class="meta" style="margin-top:10px">
-        Try broken legacy demo: <button type="button" class="btn btn-ghost btn-sm" onclick="testSample('tron','T029e7971448d84e02a67f479d365a422b8')">Invalid TRON</button>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="testSample('evm','0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913')">Official Base USDC</button>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="testSample('btc','bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4')">BTC SegWit</button>
+        <span data-i18n="val_try">Quick test:</span>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="testSample('tron','T029e7971448d84e02a67f479d365a422b8')" data-i18n="val_bad">Invalid TRON</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="testSample('evm','0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913')" data-i18n="val_usdc">Official Base USDC</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="testSample('btc','bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4')" data-i18n="val_btc">BTC SegWit</button>
       </div>
       <div id="valResult" class="status hidden"></div>
     </div>
   </section>
 
+  <section id="inside">
+    <h2 data-i18n="inside_title">Exact Contents of Each Release ZIP</h2>
+    <p class="sub" data-i18n="inside_sub">No black boxes or bloated frameworks. Built deterministically with published SHA-256 checksums.</p>
+    <div class="grid-2">
+      <div class="card">
+        <span class="badge">STARTER · $29 · 8 FILES (68 KB)</span>
+        <h3>cryptodropkit-starter-v1.0.0.zip</h3>
+        <div class="code-box" style="margin-top:10px">README_STARTER.md
+crypto_utils.py           # Keccak-256, RIPEMD-160, Base58, Bech32, EIP-55
+verify_address.py         # Offline CLI address validator
+verify_payment.py         # Strict TRC20/ERC20 Transfer log &amp; BTC verifier
+order_server.py           # SQLite replay lock + HMAC download server
+wallet_gen_cli.py         # Self-custody wallet generator (chmod 0600)
+notifier.py               # Telegram / Discord / Slack alert helper
+store_config.example.json # Multi-rail store configuration template</div>
+        <p class="meta" style="margin-top:10px">SHA-256: <code>7de1cc9655cc01f71609e0af5cc745a84c4206deebc3ea826c3919d9914b722b</code></p>
+      </div>
+      <div class="card">
+        <span class="badge">PRO · $49 · 20 FILES (94 KB)</span>
+        <h3>cryptodropkit-pro-v1.0.0.zip</h3>
+        <div class="code-box" style="margin-top:10px">Everything in Starter Pack, plus:
+cryptodrop_cli.py               # Catalog, pack-release, license keygen, CSV
+cloudflare_worker/
+  src/index.js                  # Serverless edge verifier + KV replay lock
+  wrangler.toml &amp; README.md
+deploy/
+  Dockerfile &amp; docker-compose.yml
+  Caddyfile                     # Automatic HTTPS reverse proxy
+  cryptodropkit.service         # systemd daemon unit
+  .env.example
+docs/
+  BYBIT_SWEEP_GUIDE_EN.md &amp; _RU.md</div>
+        <p class="meta" style="margin-top:10px">SHA-256: <code>5622d86b40b0d7be184b5209373e3f200692e8dc676d7d7f0c5c7055d6836e9a</code></p>
+      </div>
+    </div>
+  </section>
+
   <section id="compare">
-    <h2>Why Not a Hosted Gateway or Heavy Stack?</h2>
-    <p class="sub">Built for indie hackers, CLI tool authors, and global sellers who want direct settlement without middlemen holding funds.</p>
+    <h2 data-i18n="cmp_title">Why Not a Hosted Gateway or Heavy Stack?</h2>
+    <p class="sub" data-i18n="cmp_sub">Direct self-custody without 1–5% processor fees, KYC freezes, or running a full Bitcoin node just to sell a $29 ZIP.</p>
     <div class="tbl-wrap">
       <table>
         <thead>
-          <tr><th>Feature</th><th>Hosted Gateways (Sellix/NOWPayments)</th><th>BTCPay Server</th><th>CryptoDropKit</th></tr>
+          <tr>
+            <th data-i18n="cmp_feat">Feature</th>
+            <th data-i18n="cmp_gw">Hosted Gateways</th>
+            <th>BTCPay Server</th>
+            <th>CryptoDropKit</th>
+          </tr>
         </thead>
         <tbody>
-          <tr><td>Transaction fee</td><td class="warn">1%–5% per sale</td><td class="yes">0%</td><td class="yes">0% (gas only)</td></tr>
-          <tr><td>Custodial freeze / KYC trigger</td><td class="warn">Possible under ToS</td><td class="yes">None (self-hosted)</td><td class="yes">None (self-hosted)</td></tr>
-          <tr><td>Setup footprint</td><td>Email signup</td><td class="warn">VPS + Docker + full nodes</td><td class="yes">1 Python file or CF Worker</td></tr>
-          <tr><td>Token-contract spoof protection</td><td>Managed</td><td>BTC-focused</td><td class="yes">Strict TRC20/ERC20 Transfer logs</td></tr>
-          <tr><td>Replay protection</td><td>Managed</td><td>Managed</td><td class="yes">Atomic SQLite / KV PRIMARY KEY</td></tr>
-          <tr><td>Offline wallet generator</td><td>No</td><td>Hardware/xpub</td><td class="yes">Included (test-vector verified)</td></tr>
+          <tr><td data-i18n="cmp_r1">Platform fee</td><td class="warn">1%–5% per sale</td><td class="yes">0%</td><td class="yes">0% (gas only)</td></tr>
+          <tr><td data-i18n="cmp_r2">Custodial freeze / KYC risk</td><td class="warn" data-i18n="cmp_yes_tos">Possible under ToS</td><td class="yes" data-i18n="cmp_none">None</td><td class="yes" data-i18n="cmp_none">None (direct wallet)</td></tr>
+          <tr><td data-i18n="cmp_r3">Deployment footprint</td><td>SaaS signup</td><td class="warn">VPS + Docker + full nodes</td><td class="yes" data-i18n="cmp_fp">1 Python file or CF Worker</td></tr>
+          <tr><td data-i18n="cmp_r4">Fake-token &amp; gas-dust protection</td><td>Managed</td><td>BTC-focused</td><td class="yes" data-i18n="cmp_tx">Strict TRC20/ERC20 Transfer logs</td></tr>
+          <tr><td data-i18n="cmp_r5">TXID replay protection</td><td>Managed</td><td>Managed</td><td class="yes">Atomic SQLite / KV PRIMARY KEY</td></tr>
+          <tr><td data-i18n="cmp_r6">Offline wallet generator</td><td>No</td><td>Hardware/xpub</td><td class="yes" data-i18n="cmp_inc">Included (test-vector verified)</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section id="pricing">
-    <h2>Simple One-Time Pricing</h2>
-    <p class="sub">Pay once in crypto. No recurring subscriptions. Keep every future sale directly in your own wallet.</p>
+    <h2 data-i18n="price_title">Simple One-Time Pricing</h2>
+    <p class="sub" data-i18n="price_sub">Pay once in crypto. No recurring subscriptions. Keep 100% of every future sale directly in your own wallet.</p>
     <div class="grid-3">
       <div class="plan">
         <span class="badge">OPEN SOURCE</span>
         <h3>Free OSS Core</h3>
-        <div class="price">$0<span>/forever</span></div>
+        <div class="price">$0<span data-i18n="forever">/forever</span></div>
         <ul>
           <li><code>crypto_utils.py</code> (Keccak-256, RIPEMD-160, Base58Check, Bech32, EIP-55)</li>
           <li><code>verify_address.py</code> offline CLI</li>
-          <li>Canonical test vectors included</li>
+          <li data-i18n="oss_li3">Canonical <code>privkey=1</code> test vectors included</li>
         </ul>
-        <a class="btn btn-ghost" href="free/README.md">Browse Free Core →</a>
+        <a class="btn btn-ghost" href="https://github.com/Thunderkiss52/new_repo_for_using/tree/main/free" target="_blank" rel="noopener" data-i18n="oss_btn">Browse Free Core on GitHub ↗</a>
       </div>
 
       <div class="plan">
-        <span class="badge">STARTER</span>
+        <span class="badge">STARTER · v1.0 LAUNCH</span>
         <h3>Starter Pack</h3>
-        <div class="price">$29<span>/one-time</span></div>
+        <div class="price">$29<span data-i18n="onetime">/one-time</span></div>
+        <div class="plan-note" data-i18n="launch_note">Instant on-chain delivery · v1.x updates included</div>
         <ul>
-          <li>Zero-dependency <code>order_server.py</code> (SQLite replay protection)</li>
+          <li>Zero-dependency <code>order_server.py</code> (SQLite replay lock)</li>
           <li>Real on-chain <code>verify_payment.py</code> (TRC20 USDT, Base/Polygon USDC, BTC)</li>
           <li>HMAC-SHA256 expiring download tokens + path-traversal guard</li>
           <li>Offline <code>wallet_gen_cli.py</code> (chmod 0600 keys)</li>
-          <li><code>store_config.example.json</code> &amp; setup guide</li>
+          <li><code>store_config.example.json</code> + quickstart</li>
         </ul>
-        <button class="btn btn-primary" type="button" onclick="selectPlan('starter')">Buy Starter — $29</button>
+        <button class="btn btn-ghost" type="button" onclick="selectPlan('starter')" data-i18n="buy_starter">Buy Starter — $29</button>
       </div>
 
       <div class="plan pop">
-        <span class="badge">BEST VALUE · PRO</span>
+        <span class="badge green">MOST COMPLETE · PRO</span>
         <h3>Pro Bundle</h3>
-        <div class="price">$49<span>/one-time</span></div>
+        <div class="price">$49<span data-i18n="onetime">/one-time</span></div>
+        <div class="plan-note" data-i18n="pro_note">Everything to launch in 15 min · v1.x updates included</div>
         <ul>
-          <li>Everything in Starter Pack</li>
-          <li><code>cryptodrop_cli.py</code> (catalog, pack-release SHA-256, revenue-report, CSV)</li>
+          <li data-i18n="pro_li1">Everything in Starter Pack</li>
+          <li><code>cryptodrop_cli.py</code> (catalog, pack-release, revenue-report, CSV)</li>
           <li>Telegram / Discord / Slack sale webhooks (<code>notifier.py</code>)</li>
           <li>Docker Compose + Caddy auto-HTTPS + systemd unit</li>
-          <li>Cloudflare Worker edge verifier (KV replay protection)</li>
+          <li>Cloudflare Worker edge verifier (KV replay lock)</li>
           <li>Offline HMAC license keygen &amp; validator</li>
           <li>EN &amp; RU Bybit sweep runbooks</li>
         </ul>
-        <button class="btn btn-primary" type="button" onclick="selectPlan('pro')">Buy Pro — $49</button>
+        <button class="btn btn-primary" type="button" onclick="selectPlan('pro')" data-i18n="buy_pro">Buy Pro — $49</button>
       </div>
     </div>
 
     <div class="checkout" id="checkout">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
         <div>
-          <h3 style="font-size:1.25rem">Direct Crypto Checkout</h3>
-          <p class="meta" style="margin-top:2px">Selected plan: <strong id="selectedPlanLabel">Pro Bundle — $49 USD</strong> · Zero custody · Verified on-chain</p>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <h3 style="font-size:1.28rem" data-i18n="chk_title">Direct Crypto Checkout</h3>
+            <span class="backend-bar"><span id="backendDot" class="status-dot"></span><span id="backendState">Checking auto-delivery…</span></span>
+          </div>
+          <p class="meta" style="margin-top:4px"><span data-i18n="chk_sel">Selected:</span> <strong id="selectedPlanLabel">Pro Bundle — $49 USD</strong> · <span data-i18n="chk_zero">Zero custody · Instant verification</span></p>
         </div>
         <select id="planSelect" aria-label="Select plan" style="max-width:240px" onchange="syncPlan(this.value)">
           <option value="pro">Pro Bundle — $49</option>
@@ -213,45 +322,66 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
         </select>
       </div>
 
+      <div class="steps">
+        <div class="step-box"><strong data-i18n="s1_t">1. Pick Plan &amp; Network</strong><span data-i18n="s1_d">Base/Polygon USDC fees are under $0.01.</span></div>
+        <div class="step-box"><strong data-i18n="s2_t">2. Scan QR or Copy Address</strong><span data-i18n="s2_d">Send the exact amount on the selected chain.</span></div>
+        <div class="step-box"><strong data-i18n="s3_t">3. Paste TXID → Download</strong><span data-i18n="s3_d">Verified on-chain with 24h signed ZIP link.</span></div>
+      </div>
+
       <div class="tabs" role="tablist">
         <button class="tab active" type="button" data-rail="usdt_trc20" onclick="selectRail('usdt_trc20')">USDT · TRC20 (TRON)</button>
-        <button class="tab" type="button" data-rail="usdc_base" onclick="selectRail('usdc_base')">USDC · Base (Low Fee)</button>
-        <button class="tab" type="button" data-rail="usdc_polygon" onclick="selectRail('usdc_polygon')">USDC · Polygon (Low Fee)</button>
+        <button class="tab" type="button" data-rail="usdc_base" onclick="selectRail('usdc_base')">USDC · Base (~$0.01 gas)</button>
+        <button class="tab" type="button" data-rail="usdc_polygon" onclick="selectRail('usdc_polygon')">USDC · Polygon (~$0.01 gas)</button>
         <button class="tab" type="button" data-rail="btc" onclick="selectRail('btc')">BTC · SegWit (bc1q)</button>
       </div>
 
-      <div class="addr-box">
-        <code id="payAddress">TVKhVMTwDtjMucZCJRpgsnijCSrhn18ACm</code>
-        <button class="btn btn-primary btn-sm" type="button" onclick="copyText('payAddress', this)">Copy Address</button>
+      <div class="pay-grid">
+        <div class="qr-wrap" id="qrBox" aria-label="Wallet address QR code"></div>
+        <div class="pay-info">
+          <div class="pay-label" id="payNetworkLabel">TRON Mainnet · USDT (TRC20)</div>
+          <div class="amt-pill">
+            <span id="payAmountText"><strong>49.00 USDT</strong></span>
+            <button class="btn btn-ghost btn-sm" type="button" onclick="copyAmount(this)" data-i18n="copy_amt">Copy Amount</button>
+          </div>
+          <div class="addr-row">
+            <code id="payAddress">TVKhVMTwDtjMucZCJRpgsnijCSrhn18ACm</code>
+            <button class="btn btn-primary btn-sm" type="button" onclick="copyText('payAddress', this)" data-i18n="copy_addr">Copy Address</button>
+          </div>
+          <div class="meta" id="payContractMeta"></div>
+          <div class="meta" style="color:#fde68a;margin-top:6px" data-i18n="network_warn">Double-check the exact network &amp; official token contract before sending.</div>
+        </div>
       </div>
-      <div class="meta" id="payDetails"></div>
 
       <div class="two-col" style="margin-top:18px">
         <div>
-          <label for="buyerEmail" class="meta" style="display:block;margin-bottom:5px">Delivery email (for private archive link)</label>
+          <label for="buyerEmail" class="meta" style="display:block;margin-bottom:5px" data-i18n="lbl_email">Email (optional, for order reference)</label>
           <input id="buyerEmail" type="email" placeholder="you@domain.com">
         </div>
         <div>
-          <label for="txidInput" class="meta" style="display:block;margin-bottom:5px">Transaction hash (TXID) after sending</label>
+          <label for="txidInput" class="meta" style="display:block;margin-bottom:5px" data-i18n="lbl_txid">Transaction hash (TXID) after sending</label>
           <input id="txidInput" class="mono" type="text" placeholder="Paste confirmed tx hash...">
         </div>
       </div>
 
       <div class="cta-row" style="justify-content:flex-start;margin-top:14px">
-        <button class="btn btn-primary" type="button" id="verifyBtn" onclick="verifyTx()">Verify Transaction On-Chain</button>
-        <button class="btn btn-ghost hidden" type="button" id="copyClaimBtn" onclick="copyClaimReceipt()">Copy Order Claim Receipt</button>
-        <a class="btn btn-ghost hidden" id="explorerBtn" href="#" target="_blank" rel="noopener">Open in Explorer ↗</a>
+        <button class="btn btn-primary" type="button" id="verifyBtn" onclick="verifyTx()" data-i18n="btn_verify">Verify Transaction &amp; Unlock Download</button>
+        <button class="btn btn-ghost hidden" type="button" id="copyClaimBtn" onclick="copyClaimReceipt()" data-i18n="btn_receipt">Copy Receipt</button>
+        <a class="btn btn-ghost hidden" id="explorerBtn" href="#" target="_blank" rel="noopener" data-i18n="btn_explorer">Open in Explorer ↗</a>
       </div>
 
-      <div id="checkoutStatus" class="status info" style="margin-top:16px">
-        Paid ZIP archives are intentionally <strong>never stored in this public GitHub repo</strong>. Live verification backend is connected — paste your confirmed TXID above for <strong>instant on-chain verification and a signed 24-hour download link</strong>.
+      <div id="orderRefNote" class="meta hidden" style="margin-top:8px"></div>
+
+      <div id="checkoutStatus" class="status info" style="margin-top:14px" data-i18n="chk_default_info">
+        Paid ZIP archives are never stored in the public GitHub repo. After sending on-chain, paste your confirmed TXID above for <strong>instant verification and a signed 24-hour download link</strong>.
       </div>
+
+      <div id="savedDownloadBox" class="dl-card hidden"></div>
     </div>
   </section>
 
   <section id="proof">
-    <h2>Real Engineering &amp; Release Checksums</h2>
-    <p class="sub">Zero fluff. Every cryptographic primitive is verified against canonical published test vectors, and release archives are built deterministically.</p>
+    <h2 data-i18n="proof_title">Automated Test Proof (Reproducible Locally)</h2>
+    <p class="sub" data-i18n="proof_sub">Every cryptographic primitive is verified against published canonical test vectors, spoofed contracts, gas dust, tamper attacks, and txid replays.</p>
     <div class="code-box">python3 -m unittest discover -s tests -v
 test_btc_formats ... ok
 test_canonical_vectors ... ok
@@ -264,34 +394,52 @@ test_btc_valid_and_rejections ... ok
 test_evm_usdc_base_valid_and_rejections ... ok
 test_trc20_usdt_valid_and_spoof_rejected ... ok
 ----------------------------------------------------------------------
-Ran 10 tests in 0.710s — OK
-
-# Deterministic v1.0.0 release SHA-256 checksums (stored outside public repo):
-7de1cc9655cc01f71609e0af5cc745a84c4206deebc3ea826c3919d9914b722b  cryptodropkit-starter-v1.0.0.zip (68 KB)
-5622d86b40b0d7be184b5209373e3f200692e8dc676d7d7f0c5c7055d6836e9a  cryptodropkit-pro-v1.0.0.zip (94 KB)</div>
+Ran 10 tests in 0.703s — OK</div>
   </section>
 
   <section class="faq">
     <h2>FAQ</h2>
-    <details><summary>Why aren't the paid ZIP files downloadable straight from this static page?</summary><p>Because GitHub Pages serves public files to everyone. Storing paid files in a public repo would defeat the paywall. Run <code>order_server.py</code> (included) or the Cloudflare Worker template to serve HMAC-signed expiring download links only after on-chain verification.</p></details>
-    <details><summary>Which network has the lowest buyer fee?</summary><p><strong>USDC on Base</strong> and <strong>USDC on Polygon</strong> typically cost under $0.01 in gas. <strong>USDT on TRON (TRC20)</strong> is universally supported on exchanges like Bybit, Binance, and OKX. Always double-check the exact network before sending.</p></details>
-    <details><summary>Does this protect against fake token transfers or native gas dust?</summary><p>Yes. The verifier parses exact <code>Transfer(address,address,uint256)</code> logs on official Tether/Circle contract addresses only—native TRX/ETH/POL transfers and spoofed contracts are strictly rejected.</p></details>
-    <details><summary>What if I send BTC?</summary><p>The verifier checks confirmed outputs paid to the SegWit address (<code>bc1q...</code>) via Mempool.space against the live BTC/USD spot rate with a 2% slippage tolerance.</p></details>
+    <details><summary data-i18n="f1_q">How fast do I get the files after paying?</summary><p data-i18n="f1_a">Immediately after your transaction confirms on-chain (~10–30s on Base/Polygon, ~1 min on TRON, ~10 min for 1 BTC confirmation). Paste the TXID into the checkout form and the server returns a signed 24-hour download link right away.</p></details>
+    <details><summary data-i18n="f2_q">Which network has the lowest fee?</summary><p data-i18n="f2_a"><strong>USDC on Base</strong> and <strong>USDC on Polygon</strong> typically cost under $0.01 in gas. <strong>USDT on TRON (TRC20)</strong> works cleanly from Bybit, Binance, OKX, and TronLink.</p></details>
+    <details><summary data-i18n="f3_q">Why aren't the paid ZIPs inside this public GitHub repo?</summary><p data-i18n="f3_a">Because GitHub Pages serves public files to everyone. CryptoDropKit uses <code>order_server.py</code> with HMAC-SHA256 expiring download tokens and strict path containment — the exact same architecture you get in Starter/Pro.</p></details>
+    <details><summary data-i18n="f4_q">Does it block fake tokens, native gas dust, and TXID replays?</summary><p data-i18n="f4_a">Yes. It decodes exact <code>Transfer(address,address,uint256)</code> logs on official Tether/Circle contracts only, and locks every verified TXID with SQLite <code>PRIMARY KEY</code> (or Cloudflare KV) so one payment can never claim two orders.</p></details>
+    <details><summary data-i18n="f5_q">Where can I ask a question before buying or report an issue?</summary><p data-i18n="f5_a">Open an issue on <a href="https://github.com/Thunderkiss52/new_repo_for_using/issues" target="_blank" rel="noopener">GitHub Issues</a> — questions about deployment, chains, or order verification get answered there directly.</p></details>
   </section>
 
   <footer>
-    <p><strong>CryptoDropKit</strong> · Direct wallet-to-wallet crypto commerce toolkit · <a href="https://github.com/Thunderkiss52/new_repo_for_using">GitHub Repository</a></p>
-    <p style="margin-top:6px">Verify token contracts and networks before sending. Payments are final on-chain.</p>
+    <p><strong>CryptoDropKit</strong> · Direct wallet-to-wallet crypto commerce toolkit · <a href="https://github.com/Thunderkiss52/new_repo_for_using" target="_blank" rel="noopener">GitHub Repository</a> · <a href="https://github.com/Thunderkiss52/new_repo_for_using/issues" target="_blank" rel="noopener">Support / Issues</a></p>
+    <p style="margin-top:6px" data-i18n="footer_warn">Verify token contracts and networks before sending. Payments are final on-chain.</p>
   </footer>
 </div>
 
 <script>
-// Optional live verifier backend URL (leave empty on pure static GitHub Pages)
 const VERIFY_API_URL = "https://ver-mental-dishes-plugin.trycloudflare.com";
+const API_BASE = (["127.0.0.1", "localhost"].includes(location.hostname) || location.hostname.endsWith(".trycloudflare.com"))
+  ? location.origin
+  : VERIFY_API_URL;
 
 const PLANS = {
-  starter: { id: "starter", name: "Starter Pack", priceUsd: 29 },
-  pro: { id: "pro", name: "Pro Bundle", priceUsd: 49 }
+  starter: {
+    id: "starter",
+    name: "Starter Pack",
+    priceUsd: 29,
+    zipName: "cryptodropkit-starter-v1.0.0.zip",
+    sha256: "7de1cc9655cc01f71609e0af5cc745a84c4206deebc3ea826c3919d9914b722b"
+  },
+  pro: {
+    id: "pro",
+    name: "Pro Bundle",
+    priceUsd: 49,
+    zipName: "cryptodropkit-pro-v1.0.0.zip",
+    sha256: "5622d86b40b0d7be184b5209373e3f200692e8dc676d7d7f0c5c7055d6836e9a"
+  }
+};
+
+const QR_SVGS = {
+  usdt_trc20: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 33 33\" shape-rendering=\"crispEdges\"><path fill=\"#ffffff\" d=\"M0 0h33v33H0z\"/><path stroke=\"#090b10\" d=\"M2 2.5h7m3 0h4m2 0h4m2 0h7M2 3.5h1m5 0h1m2 0h7m1 0h1m4 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m6 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h3m2 0h1m3 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m4 0h4m1 0h3m3 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h2m3 0h2m2 0h1m1 0h1m2 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M11 9.5h3m2 0h1m2 0h1m1 0h1M2 10.5h1m2 0h1m1 0h2m1 0h2m1 0h2m2 0h3m2 0h2m1 0h1M2 11.5h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m2 0h4M3 12.5h2m1 0h1m1 0h1m3 0h3m3 0h4m1 0h1m1 0h5M2 13.5h5m2 0h2m1 0h1m3 0h3m1 0h1m4 0h2m1 0h1m1 0h1M2 14.5h1m1 0h3m1 0h2m2 0h1m1 0h1m2 0h2m3 0h3m1 0h3M2 15.5h1m3 0h1m2 0h6m4 0h5m3 0h1m1 0h2M5 16.5h2m1 0h3m9 0h1m3 0h2m2 0h3M2 17.5h4m1 0h1m2 0h1m2 0h4m2 0h3m2 0h3m2 0h2M3 18.5h1m2 0h4m3 0h1m1 0h2m2 0h1m1 0h1m1 0h1m3 0h3M3 19.5h1m6 0h5m2 0h2m1 0h1m4 0h1M2 20.5h1m1 0h1m2 0h3m3 0h3m3 0h2m1 0h1m3 0h5M5 21.5h2m2 0h3m1 0h3m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2M2 22.5h1m5 0h3m3 0h1m1 0h1m1 0h1m3 0h6m1 0h2M10 23.5h1m4 0h1m1 0h2m3 0h1m3 0h1M2 24.5h7m2 0h1m2 0h3m3 0h3m1 0h1m1 0h4M2 25.5h1m5 0h1m1 0h4m1 0h1m1 0h1m4 0h1m3 0h1m1 0h3M2 26.5h1m1 0h3m1 0h1m3 0h1m3 0h2m1 0h1m2 0h6m2 0h1M2 27.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m1 0h2m1 0h1M2 28.5h1m1 0h3m1 0h1m3 0h2m1 0h1m6 0h1m1 0h1m1 0h3m1 0h1M2 29.5h1m5 0h1m5 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1M2 30.5h7m1 0h2m2 0h1m3 0h3m1 0h8\"/></svg>",
+  usdc_base: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 33 33\" shape-rendering=\"crispEdges\"><path fill=\"#ffffff\" d=\"M0 0h33v33H0z\"/><path stroke=\"#090b10\" d=\"M2 2.5h7m1 0h2m2 0h1m1 0h4m2 0h1m1 0h7M2 3.5h1m5 0h1m1 0h1m3 0h3m1 0h4m2 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h4m1 0h1m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h1m1 0h5m5 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m5 0h2m1 0h4m3 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M11 9.5h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1M2 10.5h1m2 0h6m1 0h1m1 0h2m4 0h1m2 0h1m2 0h1m1 0h3M3 11.5h4m2 0h8m1 0h2m3 0h1m2 0h1m1 0h1M2 12.5h1m1 0h1m2 0h6m3 0h2m2 0h1m1 0h2m1 0h4M2 13.5h1m8 0h1m5 0h3m2 0h2m1 0h1m3 0h1M3 14.5h2m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m3 0h2M3 15.5h2m4 0h1m3 0h2m2 0h1m1 0h1m2 0h1m2 0h4m1 0h1M5 16.5h5m4 0h2m2 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1M9 17.5h1m3 0h2m2 0h2m1 0h4m2 0h3m1 0h1M2 18.5h1m1 0h3m1 0h1m1 0h4m2 0h5m1 0h2m1 0h1m2 0h3M2 19.5h1m1 0h1m1 0h1m6 0h3m1 0h2m2 0h1m2 0h4m1 0h1M2 20.5h5m1 0h7m3 0h1m1 0h3m1 0h1m2 0h2m1 0h1M2 21.5h2m2 0h2m2 0h2m1 0h1m2 0h2m8 0h3M2 22.5h5m1 0h1m1 0h1m1 0h1m2 0h2m2 0h8m1 0h3M10 23.5h5m1 0h1m1 0h1m1 0h1m1 0h1m3 0h4M2 24.5h7m1 0h1m5 0h2m2 0h1m1 0h1m1 0h1m1 0h4M2 25.5h1m5 0h1m1 0h1m5 0h5m1 0h1m3 0h1M2 26.5h1m1 0h3m1 0h1m1 0h2m1 0h14m2 0h1M2 27.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m4 0h1M2 28.5h1m1 0h3m1 0h1m5 0h4m3 0h2m1 0h4m1 0h2M2 29.5h1m5 0h1m3 0h2m1 0h1m1 0h2m1 0h2m2 0h2m2 0h1m1 0h1M2 30.5h7m1 0h1m1 0h1m2 0h4m1 0h1m2 0h1m2 0h2\"/></svg>",
+  usdc_polygon: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 33 33\" shape-rendering=\"crispEdges\"><path fill=\"#ffffff\" d=\"M0 0h33v33H0z\"/><path stroke=\"#090b10\" d=\"M2 2.5h7m1 0h2m2 0h1m1 0h4m2 0h1m1 0h7M2 3.5h1m5 0h1m1 0h1m3 0h3m1 0h4m2 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h4m1 0h1m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h1m1 0h5m5 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m5 0h2m1 0h4m3 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M11 9.5h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1M2 10.5h1m2 0h6m1 0h1m1 0h2m4 0h1m2 0h1m2 0h1m1 0h3M3 11.5h4m2 0h8m1 0h2m3 0h1m2 0h1m1 0h1M2 12.5h1m1 0h1m2 0h6m3 0h2m2 0h1m1 0h2m1 0h4M2 13.5h1m8 0h1m5 0h3m2 0h2m1 0h1m3 0h1M3 14.5h2m1 0h3m3 0h3m1 0h2m1 0h3m2 0h2m3 0h2M3 15.5h2m4 0h1m3 0h2m2 0h1m1 0h1m2 0h1m2 0h4m1 0h1M5 16.5h5m4 0h2m2 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1M9 17.5h1m3 0h2m2 0h2m1 0h4m2 0h3m1 0h1M2 18.5h1m1 0h3m1 0h1m1 0h4m2 0h5m1 0h2m1 0h1m2 0h3M2 19.5h1m1 0h1m1 0h1m6 0h3m1 0h2m2 0h1m2 0h4m1 0h1M2 20.5h5m1 0h7m3 0h1m1 0h3m1 0h1m2 0h2m1 0h1M2 21.5h2m2 0h2m2 0h2m1 0h1m2 0h2m8 0h3M2 22.5h5m1 0h1m1 0h1m1 0h1m2 0h2m2 0h8m1 0h3M10 23.5h5m1 0h1m1 0h1m1 0h1m1 0h1m3 0h4M2 24.5h7m1 0h1m5 0h2m2 0h1m1 0h1m1 0h1m1 0h4M2 25.5h1m5 0h1m1 0h1m5 0h5m1 0h1m3 0h1M2 26.5h1m1 0h3m1 0h1m1 0h2m1 0h14m2 0h1M2 27.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m4 0h1M2 28.5h1m1 0h3m1 0h1m5 0h4m3 0h2m1 0h4m1 0h2M2 29.5h1m5 0h1m3 0h2m1 0h1m1 0h2m1 0h2m2 0h2m2 0h1m1 0h1M2 30.5h7m1 0h1m1 0h1m2 0h4m1 0h1m2 0h1m2 0h2\"/></svg>",
+  btc: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 33 33\" shape-rendering=\"crispEdges\"><path fill=\"#ffffff\" d=\"M0 0h33v33H0z\"/><path stroke=\"#090b10\" d=\"M2 2.5h7m2 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h7M2 3.5h1m5 0h1m2 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h2m3 0h3m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h2m1 0h2m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h3m1 0h1m1 0h1m1 0h1m2 0h1M2 10.5h1m1 0h5m4 0h5m1 0h1m2 0h1m1 0h5M3 11.5h1m2 0h1m4 0h2m2 0h1m2 0h4m2 0h1m1 0h1m3 0h1M3 12.5h2m1 0h4m3 0h2m1 0h5m4 0h3M3 13.5h5m1 0h3m1 0h1m3 0h1m5 0h5M2 14.5h1m2 0h2m1 0h1m1 0h4m1 0h1m1 0h3m2 0h1m2 0h1m1 0h3M5 15.5h1m1 0h1m2 0h1m5 0h1m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1M4 16.5h1m1 0h1m1 0h2m1 0h1m4 0h2m1 0h2m4 0h1m2 0h2M2 17.5h2m1 0h3m2 0h4m2 0h2m3 0h2m1 0h1m1 0h2m2 0h1M4 18.5h1m1 0h1m1 0h2m1 0h2m1 0h6m2 0h2m1 0h1m2 0h2M2 19.5h2m2 0h2m4 0h1m1 0h1m3 0h4m2 0h4m1 0h2M2 20.5h1m1 0h3m1 0h3m1 0h3m2 0h1m1 0h2m5 0h1m1 0h1M2 21.5h1m1 0h3m4 0h1m1 0h1m2 0h2m4 0h1m1 0h1m1 0h1m2 0h2M2 22.5h1m5 0h1m1 0h1m2 0h1m1 0h1m3 0h2m1 0h8M10 23.5h1m2 0h1m2 0h1m1 0h1m2 0h2m3 0h2m1 0h2M2 24.5h7m4 0h2m1 0h7m1 0h1m1 0h2M2 25.5h1m5 0h1m1 0h2m1 0h1m3 0h2m1 0h1m1 0h1m3 0h2m1 0h2M2 26.5h1m1 0h3m1 0h1m1 0h3m4 0h1m1 0h1m2 0h5m1 0h3M2 27.5h1m1 0h3m1 0h1m1 0h2m1 0h1m4 0h4m3 0h1m1 0h1m1 0h2M2 28.5h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h5m1 0h5m1 0h1M2 29.5h1m5 0h1m3 0h2m1 0h2m4 0h2m1 0h4m1 0h1M2 30.5h7m1 0h2m1 0h3m3 0h1m1 0h1m3 0h2m1 0h1\"/></svg>"
 };
 
 const RAILS = {
@@ -336,15 +484,160 @@ const RAILS = {
   }
 };
 
+const I18N = {
+  ru: {
+    nav_validator: "Валидатор",
+    nav_inside: "Состав ZIP",
+    nav_compare: "Сравнение",
+    nav_pricing: "Цены",
+    nav_oss: "Free OSS",
+    pill_text: "v1.0 Launch · Чистый Python + Cloudflare Worker",
+    hero_title: '<span class="grad">Крипто-чекаут для цифровых товаров.</span><br>0% комиссий. Автовыдача.',
+    hero_lead: 'Self-hosted сервер оплаты и защищённой выдачи ZIP-архивов, шаблонов и CLI-утилит. Принимайте <strong>USDT (TRC20)</strong>, <strong>USDC (Base / Polygon)</strong> и <strong>BTC</strong> напрямую на свои кошельки с проверкой официальных контрактов и SQLite-защитой от replay.',
+    cta_pro: "Купить Pro Bundle — $49",
+    cta_starter: "Starter Pack — $29",
+    cta_oss: "Открыть Free OSS код ↗",
+    p1: "Комиссия платформы навсегда",
+    p2: "Автотесты безопасности пройдены",
+    p3: "Чистый Python 3.10+ stdlib",
+    p4: "TRC20 · Base · Polygon · BTC",
+    p5: "Мгновенная HMAC-выдача ZIP",
+    val_title: "Живой валидатор адресов",
+    val_sub: "Работает на 100% локально в браузере через Web Crypto SHA-256 Base58Check — совпадает с нашим open-source Python CLI.",
+    val_btn: "Проверить",
+    val_try: "Быстрый тест:",
+    val_bad: "Битый TRON",
+    val_usdc: "Офиц. Base USDC",
+    val_btc: "BTC SegWit",
+    inside_title: "Точный состав каждого архива",
+    inside_sub: "Никаких чёрных ящиков и лишних зависимостей. Детерминированная сборка с открытыми SHA-256 хэшами.",
+    cmp_title: "Почему не готовый шлюз или BTCPay?",
+    cmp_sub: "Прямое самохранение без комиссий 1–5%, блокировок KYC и тяжёлой ноды ради продажи архива за $29.",
+    cmp_feat: "Функция",
+    cmp_gw: "Облачные шлюзы",
+    cmp_r1: "Комиссия платформы",
+    cmp_r2: "Риск блокировки / KYC",
+    cmp_yes_tos: "Возможен по ToS",
+    cmp_none: "Нет",
+    cmp_r3: "Объём установки",
+    cmp_fp: "1 Python-файл или CF Worker",
+    cmp_r4: "Защита от фейк-токенов и пыли",
+    cmp_tx: "Строгие TRC20/ERC20 Transfer логи",
+    cmp_r5: "Защита от replay txid",
+    cmp_r6: "Офлайн-генератор кошельков",
+    cmp_inc: "В комплекте (проверено векторами)",
+    price_title: "Простая разовая оплата",
+    price_sub: "Платите один раз криптовалютой. Без подписок. 100% всех будущих продаж идут прямо на ваш кошелёк.",
+    forever: "/навсегда",
+    onetime: "/разово",
+    oss_li3: "Канонические тест-векторы <code>privkey=1</code>",
+    oss_btn: "Открыть Free ядро на GitHub ↗",
+    launch_note: "Мгновенная on-chain выдача · обновления v1.x включены",
+    pro_note: "Всё для запуска за 15 мин · обновления v1.x включены",
+    buy_starter: "Купить Starter — $29",
+    buy_pro: "Купить Pro — $49",
+    pro_li1: "Всё из Starter Pack",
+    chk_title: "Прямая крипто-оплата",
+    chk_sel: "Выбрано:",
+    chk_zero: "Без кастоди · Мгновенная проверка",
+    s1_t: "1. Выберите тариф и сеть",
+    s1_d: "Комиссия USDC в Base/Polygon < $0.01.",
+    s2_t: "2. Сканируйте QR или скопируйте адрес",
+    s2_d: "Отправьте точную сумму в выбранной сети.",
+    s3_t: "3. Вставьте TXID → Скачайте ZIP",
+    s3_d: "On-chain проверка и ссылка на 24 часа.",
+    copy_amt: "Скопировать сумму",
+    copy_addr: "Скопировать адрес",
+    network_warn: "Дважды проверьте сеть и официальный адрес контракта токена перед отправкой.",
+    lbl_email: "Email (необязательно, для номера заказа)",
+    lbl_txid: "Хэш транзакции (TXID) после отправки",
+    btn_verify: "Проверить TXID и скачать",
+    btn_receipt: "Скопировать чек",
+    btn_explorer: "Открыть в Explorer ↗",
+    chk_default_info: "Платные ZIP-архивы не хранятся в публичном GitHub-репозитории. После подтверждения транзакции вставьте TXID выше — получите <strong>мгновенную проверку и подписанную ссылку на скачивание (24 часа)</strong>.",
+    proof_title: "Автотесты безопасности (проверяются локально)",
+    proof_sub: "Все криптопримитивы проверены на канонических векторах, подменённых контрактах, газовой пыли, подделке токенов и replay-атаках.",
+    f1_q: "Как быстро я получу архив после оплаты?",
+    f1_a: "Сразу после подтверждения транзакции в сети (~10–30 сек в Base/Polygon, ~1 мин в TRON, ~10 мин для 1 подтверждения BTC). Вставьте TXID — сервер сразу выдаст подписанную ссылку на 24 часа.",
+    f2_q: "В какой сети самая низкая комиссия?",
+    f2_a: "<strong>USDC в Base</strong> и <strong>USDC в Polygon</strong> обычно стоят меньше $0.01. <strong>USDT в TRON (TRC20)</strong> поддерживается на Bybit, Binance, OKX и TronLink.",
+    f3_q: "Почему платных ZIP нет в открытом репозитории?",
+    f3_a: "Потому что GitHub Pages отдаёт все файлы публично. CryptoDropKit использует <code>order_server.py</code> с HMAC-SHA256 временными ссылками — ту же архитектуру вы получаете в Starter и Pro.",
+    f4_q: "Блокирует ли сервер фейковые токены и повторный TXID?",
+    f4_a: "Да. Проверяются точные логи <code>Transfer(address,address,uint256)</code> только официальных контрактов Tether/Circle, а каждый TXID блокируется через SQLite <code>PRIMARY KEY</code> (или Cloudflare KV).",
+    f5_q: "Куда задать вопрос до или после покупки?",
+    f5_a: 'Откройте issue на <a href="https://github.com/Thunderkiss52/new_repo_for_using/issues" target="_blank" rel="noopener">GitHub Issues</a> — вопросы по установке, сетям и проверке заказов разбираются там напрямую.',
+    footer_warn: "Проверяйте сеть и контракт токена перед отправкой. Транзакции в блокчейне необратимы."
+  }
+};
+
+const EN_SNAPSHOT = {};
 const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
 const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+const STORAGE_ORDERS_KEY = "cdk_pending_orders_v1";
+const STORAGE_LAST_DL_KEY = "cdk_last_verified_v1";
+
 let currentPlan = "pro";
 let currentRail = "usdt_trc20";
 let btcUsdSpot = null;
 let lastClaimText = "";
+let backendOnline = null;
+let currentLang = "en";
+
+document.querySelectorAll("[data-i18n]").forEach(el => {
+  EN_SNAPSHOT[el.getAttribute("data-i18n")] = el.innerHTML;
+});
+
+function setLang(lang) {
+  currentLang = lang === "ru" ? "ru" : "en";
+  document.documentElement.lang = currentLang;
+  document.getElementById("langEn").classList.toggle("active", currentLang === "en");
+  document.getElementById("langRu").classList.toggle("active", currentLang === "ru");
+  try { localStorage.setItem("cdk_lang", currentLang); } catch {}
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (currentLang === "ru" && I18N.ru[k]) el.innerHTML = I18N.ru[k];
+    else if (EN_SNAPSHOT[k] !== undefined) el.innerHTML = EN_SNAPSHOT[k];
+  });
+  updateBackendBadge();
+  renderPaymentDetails();
+}
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[ch]));
+}
+
+function updateBackendBadge() {
+  const heroDot = document.getElementById("heroDot");
+  const dot = document.getElementById("backendDot");
+  const text = document.getElementById("backendState");
+  if (backendOnline === true) {
+    dot.className = "status-dot online";
+    heroDot.className = "status-dot online";
+    text.textContent = currentLang === "ru" ? "Автовыдача онлайн" : "Instant auto-delivery online";
+  } else if (backendOnline === false) {
+    dot.className = "status-dot offline";
+    heroDot.className = "status-dot offline";
+    text.textContent = currentLang === "ru" ? "Прямая on-chain проверка (резерв)" : "Direct on-chain verify (fallback)";
+  } else {
+    dot.className = "status-dot";
+    heroDot.className = "status-dot";
+    text.textContent = currentLang === "ru" ? "Проверка сервера…" : "Checking auto-delivery…";
+  }
+}
+
+async function checkBackendHealth() {
+  if (!API_BASE) { backendOnline = false; updateBackendBadge(); return; }
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 5000);
+    const res = await fetch(`${API_BASE}/health`, { signal: ctrl.signal });
+    clearTimeout(t);
+    backendOnline = res.ok;
+  } catch {
+    backendOnline = false;
+  }
+  updateBackendBadge();
 }
 
 async function sha256(bytes) {
@@ -417,6 +710,14 @@ async function runAddressCheck() {
   }
 }
 
+function getExactAmountString() {
+  const p = PLANS[currentPlan];
+  if (currentRail === "btc") {
+    return btcUsdSpot ? (p.priceUsd / btcUsdSpot).toFixed(6) : "";
+  }
+  return p.priceUsd.toFixed(2);
+}
+
 function selectPlan(planId) {
   currentPlan = PLANS[planId] ? planId : "pro";
   document.getElementById("planSelect").value = currentPlan;
@@ -439,23 +740,37 @@ function renderPaymentDetails() {
   const p = PLANS[currentPlan];
   const r = RAILS[currentRail];
   document.getElementById("selectedPlanLabel").textContent = `${p.name} — $${p.priceUsd} USD`;
+  document.getElementById("payNetworkLabel").textContent = `${r.network} · ${r.label}`;
   document.getElementById("payAddress").textContent = r.address;
-  let amountText = `<strong>${p.priceUsd} ${r.symbol}</strong>`;
+  document.getElementById("qrBox").innerHTML = QR_SVGS[currentRail];
+
+  let amountHtml = `<strong>${p.priceUsd.toFixed(2)} ${r.symbol}</strong>`;
   if (currentRail === "btc") {
-    amountText = btcUsdSpot
-      ? `<strong>${(p.priceUsd / btcUsdSpot).toFixed(6)} BTC</strong> (~$${p.priceUsd} at $${Math.round(btcUsdSpot).toLocaleString()}/BTC)`
-      : `<strong>$${p.priceUsd} USD equivalent in BTC</strong> (live spot rate checked on verify)`;
+    amountHtml = btcUsdSpot
+      ? `<strong>${(p.priceUsd / btcUsdSpot).toFixed(6)} BTC</strong> <span style="color:#9aa3b2">(~$${p.priceUsd} @ $${Math.round(btcUsdSpot).toLocaleString()})</span>`
+      : `<strong>$${p.priceUsd} USD in BTC</strong> <span style="color:#9aa3b2">(spot rate checked on verify)</span>`;
   }
-  const contractHtml = r.contract ? ` · Official Contract: <code>${r.contract}</code>` : "";
-  document.getElementById("payDetails").innerHTML =
-    `Send exactly ${amountText} on <strong>${r.network}</strong>${contractHtml}`;
+  document.getElementById("payAmountText").innerHTML = amountHtml;
+
+  document.getElementById("payContractMeta").innerHTML = r.contract
+    ? `${currentLang === "ru" ? "Официальный контракт:" : "Official Contract:"} <code>${r.contract}</code>`
+    : `${currentLang === "ru" ? "Нативный Bitcoin SegWit (P2WPKH)" : "Native Bitcoin SegWit (P2WPKH)"}`;
 }
 
 function copyText(elId, btn) {
   const txt = document.getElementById(elId).textContent.trim();
   navigator.clipboard.writeText(txt).then(() => {
     const old = btn.textContent;
-    btn.textContent = "Copied!";
+    btn.textContent = currentLang === "ru" ? "Скопировано!" : "Copied!";
+    setTimeout(() => btn.textContent = old, 1400);
+  });
+}
+
+function copyAmount(btn) {
+  const val = getExactAmountString() || String(PLANS[currentPlan].priceUsd);
+  navigator.clipboard.writeText(val).then(() => {
+    const old = btn.textContent;
+    btn.textContent = currentLang === "ru" ? "Скопировано!" : "Copied!";
     setTimeout(() => btn.textContent = old, 1400);
   });
 }
@@ -465,9 +780,52 @@ function copyClaimReceipt() {
   navigator.clipboard.writeText(lastClaimText).then(() => {
     const btn = document.getElementById("copyClaimBtn");
     const old = btn.textContent;
-    btn.textContent = "Receipt Copied!";
+    btn.textContent = currentLang === "ru" ? "Чек скопирован!" : "Receipt Copied!";
     setTimeout(() => btn.textContent = old, 1400);
   });
+}
+
+function getCachedOrderId(planId, rail) {
+  try {
+    const map = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || "{}");
+    const rec = map[`${planId}:${rail}`];
+    if (rec && rec.order_id && rec.expires_at && rec.expires_at * 1000 > Date.now() + 60000) {
+      return rec.order_id;
+    }
+  } catch {}
+  return null;
+}
+
+function saveCachedOrder(planId, rail, orderObj) {
+  try {
+    const map = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || "{}");
+    map[`${planId}:${rail}`] = { order_id: orderObj.order_id, expires_at: orderObj.expires_at };
+    localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(map));
+  } catch {}
+}
+
+function clearCachedOrder(planId, rail) {
+  try {
+    const map = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || "{}");
+    delete map[`${planId}:${rail}`];
+    localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(map));
+  } catch {}
+}
+
+function renderSavedDownload(saved) {
+  const box = document.getElementById("savedDownloadBox");
+  if (!saved || !saved.url || (saved.savedAt && Date.now() - saved.savedAt > 86400000)) {
+    box.classList.add("hidden");
+    return;
+  }
+  const p = PLANS[saved.planId] || PLANS.pro;
+  box.classList.remove("hidden");
+  box.innerHTML =
+    `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">` +
+    `<div><strong style="color:#86efac">${currentLang === "ru" ? "Оплата подтверждена:" : "Payment verified:"}</strong> ` +
+    `${escapeHtml(saved.paidAmount || "")} · Order <code>${escapeHtml(saved.orderId || "")}</code></div>` +
+    `<a class="btn btn-ok btn-sm" href="${escapeHtml(saved.url)}">${currentLang === "ru" ? "Скачать" : "Download"} ${escapeHtml(p.zipName)} ↓</a></div>` +
+    `<div class="meta" style="margin-top:8px">SHA-256: <code>${escapeHtml(p.sha256)}</code></div>`;
 }
 
 async function fetchBtcPrice() {
@@ -490,6 +848,7 @@ async function verifyTx() {
   const expBtn = document.getElementById("explorerBtn");
   const claimBtn = document.getElementById("copyClaimBtn");
   const verifyBtn = document.getElementById("verifyBtn");
+  const orderNote = document.getElementById("orderRefNote");
 
   expBtn.classList.add("hidden");
   claimBtn.classList.add("hidden");
@@ -497,7 +856,9 @@ async function verifyTx() {
 
   if (!r.txRe.test(txid)) {
     statusEl.className = "status err";
-    statusEl.textContent = `Invalid ${r.label} TXID format.`;
+    statusEl.textContent = currentLang === "ru"
+      ? `Неверный формат TXID для ${r.label}.`
+      : `Invalid ${r.label} TXID format.`;
     return;
   }
 
@@ -505,27 +866,65 @@ async function verifyTx() {
   expBtn.classList.remove("hidden");
   verifyBtn.disabled = true;
   statusEl.className = "status info";
-  statusEl.innerHTML = `<span class="spinner"></span>Checking ${escapeHtml(r.network)} for confirmed ${escapeHtml(r.symbol)} payment...`;
+  statusEl.innerHTML = `<span class="spinner"></span>${currentLang === "ru" ? "Проверяем подтверждение в сети" : "Checking confirmed payment on"} ${escapeHtml(r.network)}…`;
 
   try {
-    if (VERIFY_API_URL) {
-      const oRes = await fetch(`${VERIFY_API_URL}/api/orders`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ product_id: p.id, rail: currentRail, email })
-      });
-      const oData = await oRes.json();
-      if (!oRes.ok) throw new Error(oData.error || "Order creation failed.");
-      const vRes = await fetch(`${VERIFY_API_URL}/api/orders/${oData.order_id}/verify`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ txid, rail: currentRail })
-      });
-      const vData = await vRes.json();
-      if (!vRes.ok || !vData.verified) throw new Error(vData.reason || "Payment not verified.");
-      statusEl.className = "status ok";
-      statusEl.innerHTML = `Verified on-chain (${escapeHtml(vData.paid_amount)}). <a href="${escapeHtml(VERIFY_API_URL + vData.download_url)}"><strong>Download ${escapeHtml(p.name)} Archive →</strong></a>`;
-      return;
+    if (API_BASE && backendOnline !== false) {
+      try {
+        let orderId = getCachedOrderId(p.id, currentRail);
+        if (!orderId) {
+          const oRes = await fetch(`${API_BASE}/api/orders`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ product_id: p.id, rail: currentRail, email })
+          });
+          const oData = await oRes.json();
+          if (!oRes.ok) throw new Error(oData.error || "Order creation failed.");
+          orderId = oData.order_id;
+          saveCachedOrder(p.id, currentRail, oData);
+        }
+        orderNote.classList.remove("hidden");
+        orderNote.innerHTML = `${currentLang === "ru" ? "Номер заказа:" : "Order Ref:"} <code>${escapeHtml(orderId)}</code>`;
+
+        const vRes = await fetch(`${API_BASE}/api/orders/${orderId}/verify`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ txid, rail: currentRail })
+        });
+        const vData = await vRes.json();
+        if (!vRes.ok || !vData.verified) {
+          if (vRes.status === 404 || (vData.reason || "").toLowerCase().includes("expired")) {
+            clearCachedOrder(p.id, currentRail);
+          }
+          throw new Error(vData.reason || "Payment not verified.");
+        }
+        backendOnline = true;
+        updateBackendBadge();
+        clearCachedOrder(p.id, currentRail);
+        const dlUrl = API_BASE + vData.download_url;
+        const saved = { url: dlUrl, planId: p.id, orderId, paidAmount: vData.paid_amount, savedAt: Date.now() };
+        try { localStorage.setItem(STORAGE_LAST_DL_KEY, JSON.stringify(saved)); } catch {}
+        lastClaimText = [
+          "CryptoDropKit Verified Purchase Receipt",
+          `Order: ${orderId}`,
+          `Plan: ${p.id} ($${p.priceUsd})`,
+          `Rail: ${currentRail}`,
+          `Paid: ${vData.paid_amount}`,
+          `TXID: ${txid}`,
+          `Explorer: ${r.explorer(txid)}`,
+          `Archive SHA-256: ${p.sha256}`
+        ].join("\n");
+        claimBtn.classList.remove("hidden");
+        statusEl.className = "status ok";
+        statusEl.innerHTML = `${currentLang === "ru" ? "Подтверждено в блокчейне!" : "Confirmed on-chain!"} (${escapeHtml(vData.paid_amount)}). ${currentLang === "ru" ? "Нажмите кнопку скачивания ниже (ссылка действует 24 часа)." : "Click Download below (link valid for 24 hours)."}`;
+        renderSavedDownload(saved);
+        return;
+      } catch (apiErr) {
+        // Only fall back to direct RPC verification on network failure (TypeError)
+        if (!(apiErr instanceof TypeError)) throw apiErr;
+        backendOnline = false;
+        updateBackendBadge();
+      }
     }
 
     let ok = false;
@@ -619,18 +1018,27 @@ async function verifyTx() {
       ].join("\n");
       claimBtn.classList.remove("hidden");
       statusEl.className = "status ok";
-      statusEl.textContent = `CONFIRMED ON-CHAIN: ${detail}. Copy your Order Claim Receipt below for verified delivery (replay-protected server-side).`;
+      statusEl.textContent = `CONFIRMED ON-CHAIN: ${detail}. Copy your receipt and open a GitHub Issue or retry once auto-delivery backend reconnects.`;
     }
   } catch (err) {
     statusEl.className = "status err";
-    statusEl.textContent = "NOT VERIFIED: " + err.message;
+    statusEl.textContent = (currentLang === "ru" ? "НЕ ПОДТВЕРЖДЕНО: " : "NOT VERIFIED: ") + err.message;
   } finally {
     verifyBtn.disabled = false;
   }
 }
 
+try {
+  const savedLang = localStorage.getItem("cdk_lang");
+  if (savedLang === "ru" || savedLang === "en") setLang(savedLang);
+  else if ((navigator.language || "").toLowerCase().startsWith("ru")) setLang("ru");
+  const lastDl = JSON.parse(localStorage.getItem(STORAGE_LAST_DL_KEY) || "null");
+  if (lastDl) renderSavedDownload(lastDl);
+} catch {}
+
 renderPaymentDetails();
 fetchBtcPrice();
+checkBackendHealth();
 </script>
 </body>
 </html>
