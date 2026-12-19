@@ -244,7 +244,7 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
       </div>
 
       <div id="checkoutStatus" class="status info" style="margin-top:16px">
-        Paid ZIP archives are intentionally <strong>never stored in this public GitHub repo</strong>. After your on-chain confirmation is verified below, copy your Order Claim Receipt (or connect this page to your live <code>order_server.py</code> via <code>VERIFY_API_URL</code> for instant automated token downloads).
+        Paid ZIP archives are intentionally <strong>never stored in this public GitHub repo</strong>. Live verification backend is connected — paste your confirmed TXID above for <strong>instant on-chain verification and a signed 24-hour download link</strong>.
       </div>
     </div>
   </section>
@@ -287,7 +287,7 @@ Ran 10 tests in 0.710s — OK
 
 <script>
 // Optional live verifier backend URL (leave empty on pure static GitHub Pages)
-const VERIFY_API_URL = "https://moments-intended-blogs-beings.trycloudflare.com";
+const VERIFY_API_URL = "https://ver-mental-dishes-plugin.trycloudflare.com";
 
 const PLANS = {
   starter: { id: "starter", name: "Starter Pack", priceUsd: 29 },
