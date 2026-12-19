@@ -305,6 +305,34 @@ docs/
         </ul>
         <button class="btn btn-primary" type="button" onclick="selectPlan('pro')" data-i18n="buy_pro">Buy Pro — $49</button>
       </div>
+
+      <div class="plan">
+        <span class="badge">QUICK START · $19</span>
+        <h3>CryptoInvoice CLI</h3>
+        <div class="price">$19<span data-i18n="onetime">/one-time</span></div>
+        <div class="plan-note" data-i18n="cli_note">Zero-dep Python invoicing · instant delivery</div>
+        <ul>
+          <li>Generate crypto invoices in 1 command</li>
+          <li>USDT TRC20, USDC Base/Polygon, BTC</li>
+          <li>HMAC-signed invoice integrity</li>
+          <li>SQLite invoice ledger</li>
+        </ul>
+        <button class="btn btn-ghost" type="button" onclick="selectPlan('crypto_invoice_cli')" data-i18n="buy_cli">Buy CryptoInvoice CLI — $19</button>
+      </div>
+
+      <div class="plan">
+        <span class="badge">NO BACKEND · $19</span>
+        <h3>Web3 Invoice Page</h3>
+        <div class="price">$19<span data-i18n="onetime">/one-time</span></div>
+        <div class="plan-note" data-i18n="page_note">Single HTML invoice page · any static host</div>
+        <ul>
+          <li>Single HTML file — deploy anywhere</li>
+          <li>Embedded order verification</li>
+          <li>USDT TRC20, USDC Base/Polygon, BTC</li>
+          <li>Copy address / copy link buttons</li>
+        </ul>
+        <button class="btn btn-ghost" type="button" onclick="selectPlan('web3_invoice_page')" data-i18n="buy_page">Buy Web3 Invoice Page — $19</button>
+      </div>
     </div>
 
     <div class="checkout" id="checkout">
@@ -319,6 +347,8 @@ docs/
         <select id="planSelect" aria-label="Select plan" style="max-width:240px" onchange="syncPlan(this.value)">
           <option value="pro">Pro Bundle — $49</option>
           <option value="starter">Starter Pack — $29</option>
+          <option value="crypto_invoice_cli">CryptoInvoice CLI — $19</option>
+          <option value="web3_invoice_page">Web3 Invoice Page — $19</option>
         </select>
       </div>
 
@@ -432,6 +462,20 @@ const PLANS = {
     priceUsd: 49,
     zipName: "cryptodropkit-pro-v1.0.0.zip",
     sha256: "5622d86b40b0d7be184b5209373e3f200692e8dc676d7d7f0c5c7055d6836e9a"
+  },
+  crypto_invoice_cli: {
+    id: "crypto_invoice_cli",
+    name: "CryptoInvoice CLI",
+    priceUsd: 19,
+    zipName: "crypto_invoice_cli-v1.0.0.zip",
+    sha256: ""
+  },
+  web3_invoice_page: {
+    id: "web3_invoice_page",
+    name: "Web3 Invoice Page",
+    priceUsd: 19,
+    zipName: "web3_invoice_page-v1.0.0.zip",
+    sha256: ""
   }
 };
 
