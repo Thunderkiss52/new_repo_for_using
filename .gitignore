@@ -1,0 +1,13 @@
+.env
+.env.*
+payout_wallet/
+wallets.json
+*.pem
+*.key
+*.seed
+*.zip
+*.db
+*.sqlite
+*.csv
+__pycache__/
+*.pyc

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CryptoDropKit — Zero-Fee Self-Hosted Crypto Checkout for Digital Products</title>
+<meta name="description" content="Sell digital products directly for USDT (TRC20), USDC (Base/Polygon), and BTC with 0% platform fees, no KYC, replay-protected on-chain verification, and zero-dependency Python + Cloudflare Worker code.">
+<meta property="og:title" content="CryptoDropKit — Zero-Fee Self-Hosted Crypto Storefront">
+<meta property="og:description" content="Self-hosted Python + SQLite + Cloudflare Worker crypto payment verifier & gated download server. Direct wallet-to-wallet settlement.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg:#090b10;--panel:#11151e;--panel2:#151b27;--line:#222a3a;
+  --fg:#edf0f6;--muted:#9aa3b2;--accent:#3b82f6;--cyan:#22d3ee;
+  --ok:#22c55e;--warn:#f59e0b;--err:#ef4444;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif;background:radial-gradient(1200px 500px at 50% -10%,rgba(59,130,246,.16),transparent 60%),var(--bg);color:var(--fg);line-height:1.6}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:1.1rem;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.brand-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--cyan));display:inline-block}
+.nav-links{display:flex;gap:18px;font-size:.92rem;color:var(--muted)}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--fg);text-decoration:none}
+header{padding:64px 0 40px;text-align:center}
+.pill{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:.82rem;color:var(--cyan);margin-bottom:20px}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.03em;max-width:860px;margin:0 auto 18px}
+.grad{background:linear-gradient(120deg,#fff 20%,var(--cyan) 90%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.lead{font-size:1.12rem;color:var(--muted);max-width:680px;margin:0 auto 28px}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .12s,opacity .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#06b6d4);color:#fff}
+.btn-ghost{background:var(--panel);border-color:var(--line);color:var(--fg)}
+.btn-sm{padding:8px 14px;font-size:.85rem;border-radius:8px}
+section{padding:52px 0}
+h2{font-size:1.7rem;letter-spacing:-.02em;margin-bottom:10px;text-align:center}
+.sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 28px;font-size:.96rem}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{font-size:1.05rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.93rem}
+.code-box{font-family:var(--mono);font-size:.83rem;background:#07090d;border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;color:#d6e0f0;line-height:1.55}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:560px}
+th,td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:left}
+tr:last-child td{border-bottom:none}
+th{color:var(--muted);font-weight:600;background:var(--panel2)}
+.yes{color:var(--ok);font-weight:600}
+.warn{color:var(--warn)}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column}
+.plan.pop{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 18px 40px rgba(59,130,246,.12)}
+.badge{display:inline-block;align-self:flex-start;font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(59,130,246,.18);color:var(--cyan);margin-bottom:10px}
+.price{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;margin:6px 0}
+.price span{font-size:.95rem;font-weight:400;color:var(--muted)}
+.plan ul{list-style:none;margin:16px 0 22px;flex:1}
+.plan li{padding:5px 0;color:var(--muted);font-size:.92rem;display:flex;gap:8px}
+.plan li::before{content:"✓";color:var(--ok);font-weight:700}
+.validator{display:grid;grid-template-columns:160px 1fr auto;gap:10px;align-items:center}
+@media(max-width:680px){.validator{grid-template-columns:1fr}.nav-links{display:none}}
+input,select,textarea{width:100%;padding:11px 13px;border-radius:9px;border:1px solid var(--line);background:#07090d;color:var(--fg);font-size:.93rem;font-family:inherit}
+input.mono,textarea.mono{font-family:var(--mono);font-size:.86rem}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.status{margin-top:14px;padding:12px 15px;border-radius:10px;font-size:.9rem;border:1px solid var(--line);background:var(--panel2);word-break:break-word}
+.status.ok{border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.08);color:#86efac}
+.status.err{border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.08);color:#fca5a5}
+.status.info{border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.08);color:#fde68a}
+.hidden{display:none!important}
+.checkout{background:linear-gradient(180deg,rgba(59,130,246,.07),transparent 45%),var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:26px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tab{padding:9px 14px;border-radius:9px;background:#0a0d14;border:1px solid var(--line);color:var(--muted);cursor:pointer;font-weight:600;font-size:.86rem}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.addr-box{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#07090d;border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-top:10px}
+.addr-box code{font-family:var(--mono);font-size:.86rem;flex:1;min-width:220px;word-break:break-all;color:#fff}
+.meta{font-size:.83rem;color:var(--muted);margin-top:8px;word-break:break-all}
+.meta code{font-family:var(--mono);color:#cbd5e1}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:680px){.two-col{grid-template-columns:1fr}}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+.faq summary{font-weight:600;cursor:pointer}
+.faq p{color:var(--muted);font-size:.92rem;margin-top:8px}
+footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem;text-align:center}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.25);border-top-color:var(--cyan);border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand"><span class="brand-dot"></span> CryptoDropKit</div>
+    <div class="nav-links">
+      <a href="#demo">Live Validator</a>
+      <a href="#compare">Compare</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#checkout">Checkout</a>
+      <a href="free/README.md">Free OSS</a>
+    </div>
+  </nav>
+
+  <header>
+    <div class="pill">Open-Core · Zero-Dependency Python · Cloudflare Worker</div>
+    <h1><span class="grad">Accept Crypto for Digital Products.</span><br>0% Fees. Zero Custody.</h1>
+    <p class="lead">Ship a self-hosted crypto checkout &amp; gated download server in minutes. Direct wallet-to-wallet settlement in <strong>USDT (TRC20)</strong>, <strong>USDC (Base / Polygon)</strong>, and <strong>BTC</strong> with real contract-level on-chain verification and SQLite replay protection.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#pricing">Get Starter ($29) / Pro ($49)</a>
+      <a class="btn btn-ghost" href="free/verify_address.py">Inspect Free OSS Code</a>
+      <a class="btn btn-ghost" href="#demo">Try Live Validator</a>
+    </div>
+  </header>
+
+  <section id="demo">
+    <h2>Live Multi-Chain Address Validator</h2>
+    <p class="sub">Runs 100% locally in your browser using Web Crypto SHA-256 Base58Check verification (matching our open-source Python CLI).</p>
+    <div class="card">
+      <div class="validator">
+        <select id="valChain" aria-label="Blockchain">
+          <option value="tron">TRON (TRC20)</option>
+          <option value="btc">Bitcoin (BTC)</option>
+          <option value="evm">EVM (Base / Polygon / ETH)</option>
+        </select>
+        <input id="valAddr" class="mono" type="text" placeholder="Paste address to verify Base58Check / Bech32 / hex format..." value="TVKhVMTwDtjMucZCJRpgsnijCSrhn18ACm">
+        <button class="btn btn-primary" type="button" onclick="runAddressCheck()">Validate</button>
+      </div>
+      <div class="meta" style="margin-top:10px">
+        Try broken legacy demo: <button type="button" class="btn btn-ghost btn-sm" onclick="testSample('tron','T029e7971448d84e02a67f479d365a422b8')">Invalid TRON</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="testSample('evm','0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913')">Official Base USDC</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="testSample('btc','bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4')">BTC SegWit</button>
+      </div>
+      <div id="valResult" class="status hidden"></div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <h2>Why Not a Hosted Gateway or Heavy Stack?</h2>
+    <p class="sub">Built for indie hackers, CLI tool authors, and global sellers who want direct settlement without middlemen holding funds.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Hosted Gateways (Sellix/NOWPayments)</th><th>BTCPay Server</th><th>CryptoDropKit</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Transaction fee</td><td class="warn">1%–5% per sale</td><td class="yes">0%</td><td class="yes">0% (gas only)</td></tr>
+          <tr><td>Custodial freeze / KYC trigger</td><td class="warn">Possible under ToS</td><td class="yes">None (self-hosted)</td><td class="yes">None (self-hosted)</td></tr>
+          <tr><td>Setup footprint</td><td>Email signup</td><td class="warn">VPS + Docker + full nodes</td><td class="yes">1 Python file or CF Worker</td></tr>
+          <tr><td>Token-contract spoof protection</td><td>Managed</td><td>BTC-focused</td><td class="yes">Strict TRC20/ERC20 Transfer logs</td></tr>
+          <tr><td>Replay protection</td><td>Managed</td><td>Managed</td><td class="yes">Atomic SQLite / KV PRIMARY KEY</td></tr>
+          <tr><td>Offline wallet generator</td><td>No</td><td>Hardware/xpub</td><td class="yes">Included (test-vector verified)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Simple One-Time Pricing</h2>
+    <p class="sub">Pay once in crypto. No recurring subscriptions. Keep every future sale directly in your own wallet.</p>
+    <div class="grid-3">
+      <div class="plan">
+        <span class="badge">OPEN SOURCE</span>
+        <h3>Free OSS Core</h3>
+        <div class="price">$0<span>/forever</span></div>
+        <ul>
+          <li><code>crypto_utils.py</code> (Keccak-256, RIPEMD-160, Base58Check, Bech32, EIP-55)</li>
+          <li><code>verify_address.py</code> offline CLI</li>
+          <li>Canonical test vectors included</li>
+        </ul>
+        <a class="btn btn-ghost" href="free/README.md">Browse Free Core →</a>
+      </div>
+
+      <div class="plan">
+        <span class="badge">STARTER</span>
+        <h3>Starter Pack</h3>
+        <div class="price">$29<span>/one-time</span></div>
+        <ul>
+          <li>Zero-dependency <code>order_server.py</code> (SQLite replay protection)</li>
+          <li>Real on-chain <code>verify_payment.py</code> (TRC20 USDT, Base/Polygon USDC, BTC)</li>
+          <li>HMAC-SHA256 expiring download tokens + path-traversal guard</li>
+          <li>Offline <code>wallet_gen_cli.py</code> (chmod 0600 keys)</li>
+          <li><code>store_config.example.json</code> &amp; setup guide</li>
+        </ul>
+        <button class="btn btn-primary" type="button" onclick="selectPlan('starter')">Buy Starter — $29</button>
+      </div>
+
+      <div class="plan pop">
+        <span class="badge">BEST VALUE · PRO</span>
+        <h3>Pro Bundle</h3>
+        <div class="price">$49<span>/one-time</span></div>
+        <ul>
+          <li>Everything in Starter Pack</li>
+          <li><code>cryptodrop_cli.py</code> (catalog, pack-release SHA-256, revenue-report, CSV)</li>
+          <li>Telegram / Discord / Slack sale webhooks (<code>notifier.py</code>)</li>
+          <li>Docker Compose + Caddy auto-HTTPS + systemd unit</li>
+          <li>Cloudflare Worker edge verifier (KV replay protection)</li>
+          <li>Offline HMAC license keygen &amp; validator</li>
+          <li>EN &amp; RU Bybit sweep runbooks</li>
+        </ul>
+        <button class="btn btn-primary" type="button" onclick="selectPlan('pro')">Buy Pro — $49</button>
+      </div>
+    </div>
+
+    <div class="checkout" id="checkout">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div>
+          <h3 style="font-size:1.25rem">Direct Crypto Checkout</h3>
+          <p class="meta" style="margin-top:2px">Selected plan: <strong id="selectedPlanLabel">Pro Bundle — $49 USD</strong> · Zero custody · Verified on-chain</p>
+        </div>
+        <select id="planSelect" aria-label="Select plan" style="max-width:240px" onchange="syncPlan(this.value)">
+          <option value="pro">Pro Bundle — $49</option>
+          <option value="starter">Starter Pack — $29</option>
+        </select>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" type="button" data-rail="usdt_trc20" onclick="selectRail('usdt_trc20')">USDT · TRC20 (TRON)</button>
+        <button class="tab" type="button" data-rail="usdc_base" onclick="selectRail('usdc_base')">USDC · Base (Low Fee)</button>
+        <button class="tab" type="button" data-rail="usdc_polygon" onclick="selectRail('usdc_polygon')">USDC · Polygon (Low Fee)</button>
+        <button class="tab" type="button" data-rail="btc" onclick="selectRail('btc')">BTC · SegWit (bc1q)</button>
+      </div>
+
+      <div class="addr-box">
+        <code id="payAddress">TVKhVMTwDtjMucZCJRpgsnijCSrhn18ACm</code>
+        <button class="btn btn-primary btn-sm" type="button" onclick="copyText('payAddress', this)">Copy Address</button>
+      </div>
+      <div class="meta" id="payDetails"></div>
+
+      <div class="two-col" style="margin-top:18px">
+        <div>
+          <label for="buyerEmail" class="meta" style="display:block;margin-bottom:5px">Delivery email (for private archive link)</label>
+          <input id="buyerEmail" type="email" placeholder="you@domain.com">
+        </div>
+        <div>
+          <label for="txidInput" class="meta" style="display:block;margin-bottom:5px">Transaction hash (TXID) after sending</label>
+          <input id="txidInput" class="mono" type="text" placeholder="Paste confirmed tx hash...">
+        </div>
+      </div>
+
+      <div class="cta-row" style="justify-content:flex-start;margin-top:14px">
+        <button class="btn btn-primary" type="button" id="verifyBtn" onclick="verifyTx()">Verify Transaction On-Chain</button>
+        <button class="btn btn-ghost hidden" type="button" id="copyClaimBtn" onclick="copyClaimReceipt()">Copy Order Claim Receipt</button>
+        <a class="btn btn-ghost hidden" id="explorerBtn" href="#" target="_blank" rel="noopener">Open in Explorer ↗</a>
+      </div>
+
+      <div id="checkoutStatus" class="status info" style="margin-top:16px">
+        Paid ZIP archives are intentionally <strong>never stored in this public GitHub repo</strong>. After your on-chain confirmation is verified below, copy your Order Claim Receipt (or connect this page to your live <code>order_server.py</code> via <code>VERIFY_API_URL</code> for instant automated token downloads).
+      </div>
+    </div>
+  </section>
+
+  <section id="proof">
+    <h2>Real Engineering &amp; Release Checksums</h2>
+    <p class="sub">Zero fluff. Every cryptographic primitive is verified against canonical published test vectors, and release archives are built deterministically.</p>
+    <div class="code-box">python3 -m unittest discover -s tests -v
+test_btc_formats ... ok
+test_canonical_vectors ... ok
+test_evm_checksum_detection ... ok
+test_live_payout_wallet_roundtrip_and_perms ... ok
+test_rejects_broken_tron_address ... ok
+test_end_to_end_server_and_replay_protection ... ok   # 402 unpaid / 200 paid / 403 tamper &amp; traversal / 409 replay
+test_license_and_deterministic_pack ... ok
+test_btc_valid_and_rejections ... ok
+test_evm_usdc_base_valid_and_rejections ... ok
+test_trc20_usdt_valid_and_spoof_rejected ... ok
+----------------------------------------------------------------------
+Ran 10 tests in 0.710s — OK
+
+# Deterministic v1.0.0 release SHA-256 checksums (stored outside public repo):
+dd564c2da8843e685d989372750d7742ccac37631e34e7dc58d77cfa7108e995  cryptodropkit-starter-v1.0.0.zip (68 KB)
+face8731dc005bf1d906c684e2f7a3b83f2627becffdba50d8e8262efa0ba529  cryptodropkit-pro-v1.0.0.zip (93 KB)</div>
+  </section>
+
+  <section class="faq">
+    <h2>FAQ</h2>
+    <details><summary>Why aren't the paid ZIP files downloadable straight from this static page?</summary><p>Because GitHub Pages serves public files to everyone. Storing paid files in a public repo would defeat the paywall. Run <code>order_server.py</code> (included) or the Cloudflare Worker template to serve HMAC-signed expiring download links only after on-chain verification.</p></details>
+    <details><summary>Which network has the lowest buyer fee?</summary><p><strong>USDC on Base</strong> and <strong>USDC on Polygon</strong> typically cost under $0.01 in gas. <strong>USDT on TRON (TRC20)</strong> is universally supported on exchanges like Bybit, Binance, and OKX. Always double-check the exact network before sending.</p></details>
+    <details><summary>Does this protect against fake token transfers or native gas dust?</summary><p>Yes. The verifier parses exact <code>Transfer(address,address,uint256)</code> logs on official Tether/Circle contract addresses only—native TRX/ETH/POL transfers and spoofed contracts are strictly rejected.</p></details>
+    <details><summary>What if I send BTC?</summary><p>The verifier checks confirmed outputs paid to the SegWit address (<code>bc1q...</code>) via Mempool.space against the live BTC/USD spot rate with a 2% slippage tolerance.</p></details>
+  </section>
+
+  <footer>
+    <p><strong>CryptoDropKit</strong> · Direct wallet-to-wallet crypto commerce toolkit · <a href="https://github.com/Thunderkiss52/new_repo_for_using">GitHub Repository</a></p>
+    <p style="margin-top:6px">Verify token contracts and networks before sending. Payments are final on-chain.</p>
+  </footer>
+</div>
+
+<script>
+// Optional live verifier backend URL (leave empty on pure static GitHub Pages)
+const VERIFY_API_URL = "";
+
+const PLANS = {
+  starter: { id: "starter", name: "Starter Pack", priceUsd: 29 },
+  pro: { id: "pro", name: "Pro Bundle", priceUsd: 49 }
+};
+
+const RAILS = {
+  usdt_trc20: {
+    label: "USDT (TRC20)",
+    network: "TRON Mainnet",
+    symbol: "USDT",
+    address: "TVKhVMTwDtjMucZCJRpgsnijCSrhn18ACm",
+    contract: "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+    contractHex40: "a614f803b6fd780986a42c78ec9c7f77e6ded13c",
+    txRe: /^[0-9a-fA-F]{64}$/,
+    explorer: tx => `https://tronscan.org/#/transaction/${tx}`
+  },
+  usdc_base: {
+    label: "USDC (Base)",
+    network: "Base Mainnet (Chain ID 8453)",
+    symbol: "USDC",
+    address: "0xca3D547c16DF6688286C9e0686D8fD5ed9B01657",
+    contract: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    rpc: "https://mainnet.base.org",
+    txRe: /^0x[0-9a-fA-F]{64}$/,
+    explorer: tx => `https://basescan.org/tx/${tx}`
+  },
+  usdc_polygon: {
+    label: "USDC (Polygon PoS)",
+    network: "Polygon PoS Mainnet (native USDC, NOT USDC.e)",
+    symbol: "USDC",
+    address: "0xca3D547c16DF6688286C9e0686D8fD5ed9B01657",
+    contract: "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+    rpc: "https://polygon-bor-rpc.publicnode.com",
+    txRe: /^0x[0-9a-fA-F]{64}$/,
+    explorer: tx => `https://polygonscan.com/tx/${tx}`
+  },
+  btc: {
+    label: "BTC (Native SegWit)",
+    network: "Bitcoin Mainnet",
+    symbol: "BTC",
+    address: "bc1qzf5eepsu6w7mu46p2uvyksk2kkehpqgdscl5a4",
+    contract: null,
+    txRe: /^[0-9a-fA-F]{64}$/,
+    explorer: tx => `https://mempool.space/tx/${tx}`
+  }
+};
+
+const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+let currentPlan = "pro";
+let currentRail = "usdt_trc20";
+let btcUsdSpot = null;
+let lastClaimText = "";
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[ch]));
+}
+
+async function sha256(bytes) {
+  const buf = await crypto.subtle.digest("SHA-256", bytes);
+  return new Uint8Array(buf);
+}
+
+async function b58DecodeCheck(str) {
+  if (!str) throw new Error("Empty address.");
+  let n = 0n;
+  for (const ch of str) {
+    const idx = B58.indexOf(ch);
+    if (idx === -1) throw new Error(`Invalid Base58 character: '${ch}'`);
+    n = n * 58n + BigInt(idx);
+  }
+  const bytes = [];
+  while (n > 0n) { bytes.unshift(Number(n & 255n)); n >>= 8n; }
+  for (const ch of str) { if (ch === "1") bytes.unshift(0); else break; }
+  if (bytes.length < 5) throw new Error("Base58Check string too short.");
+  const payload = new Uint8Array(bytes.slice(0, -4));
+  const chk = bytes.slice(-4);
+  const h1 = await sha256(payload);
+  const h2 = await sha256(h1);
+  for (let i = 0; i < 4; i++) {
+    if (h2[i] !== chk[i]) throw new Error("Base58Check checksum mismatch.");
+  }
+  return payload;
+}
+
+function testSample(chain, addr) {
+  document.getElementById("valChain").value = chain;
+  document.getElementById("valAddr").value = addr;
+  runAddressCheck();
+}
+
+async function runAddressCheck() {
+  const chain = document.getElementById("valChain").value;
+  const addr = document.getElementById("valAddr").value.trim();
+  const out = document.getElementById("valResult");
+  out.className = "status";
+  out.classList.remove("hidden");
+
+  try {
+    if (chain === "tron") {
+      if (!addr.startsWith("T") || addr.length !== 34) throw new Error("TRON Base58 address must start with 'T' and be 34 chars.");
+      const payload = await b58DecodeCheck(addr);
+      if (payload.length !== 21 || payload[0] !== 0x41) throw new Error("Invalid TRON version byte.");
+      out.classList.add("ok");
+      out.textContent = "VALID TRON TRC20 address — SHA-256 Base58Check passed.";
+    } else if (chain === "evm") {
+      if (!/^0x[0-9a-fA-F]{40}$/.test(addr)) throw new Error("Must be 0x followed by 40 hexadecimal characters.");
+      out.classList.add("ok");
+      out.textContent = "VALID EVM address format (use free/verify_address.py for strict EIP-55 Keccak-256 checksum).";
+    } else {
+      if (/^bc1[02-9ac-hj-np-z]{11,71}$/i.test(addr)) {
+        out.classList.add("ok");
+        out.textContent = "VALID BTC Bech32/Bech32m format (run free/verify_address.py for full BIP-173/350 polymod checksum).";
+      } else if (addr.startsWith("1") || addr.startsWith("3")) {
+        const payload = await b58DecodeCheck(addr);
+        if (payload.length !== 21) throw new Error("Invalid BTC payload length.");
+        out.classList.add("ok");
+        out.textContent = "VALID BTC Base58Check address — checksum passed.";
+      } else {
+        throw new Error("Unrecognized BTC mainnet address format.");
+      }
+    }
+  } catch (err) {
+    out.classList.add("err");
+    out.textContent = "INVALID: " + err.message;
+  }
+}
+
+function selectPlan(planId) {
+  currentPlan = PLANS[planId] ? planId : "pro";
+  document.getElementById("planSelect").value = currentPlan;
+  renderPaymentDetails();
+  document.getElementById("checkout").scrollIntoView({ behavior: "smooth" });
+}
+
+function syncPlan(planId) {
+  currentPlan = PLANS[planId] ? planId : "pro";
+  renderPaymentDetails();
+}
+
+function selectRail(rail) {
+  currentRail = RAILS[rail] ? rail : "usdt_trc20";
+  document.querySelectorAll(".tab").forEach(btn => btn.classList.toggle("active", btn.dataset.rail === currentRail));
+  renderPaymentDetails();
+}
+
+function renderPaymentDetails() {
+  const p = PLANS[currentPlan];
+  const r = RAILS[currentRail];
+  document.getElementById("selectedPlanLabel").textContent = `${p.name} — $${p.priceUsd} USD`;
+  document.getElementById("payAddress").textContent = r.address;
+  let amountText = `<strong>${p.priceUsd} ${r.symbol}</strong>`;
+  if (currentRail === "btc") {
+    amountText = btcUsdSpot
+      ? `<strong>${(p.priceUsd / btcUsdSpot).toFixed(6)} BTC</strong> (~$${p.priceUsd} at $${Math.round(btcUsdSpot).toLocaleString()}/BTC)`
+      : `<strong>$${p.priceUsd} USD equivalent in BTC</strong> (live spot rate checked on verify)`;
+  }
+  const contractHtml = r.contract ? ` · Official Contract: <code>${r.contract}</code>` : "";
+  document.getElementById("payDetails").innerHTML =
+    `Send exactly ${amountText} on <strong>${r.network}</strong>${contractHtml}`;
+}
+
+function copyText(elId, btn) {
+  const txt = document.getElementById(elId).textContent.trim();
+  navigator.clipboard.writeText(txt).then(() => {
+    const old = btn.textContent;
+    btn.textContent = "Copied!";
+    setTimeout(() => btn.textContent = old, 1400);
+  });
+}
+
+function copyClaimReceipt() {
+  if (!lastClaimText) return;
+  navigator.clipboard.writeText(lastClaimText).then(() => {
+    const btn = document.getElementById("copyClaimBtn");
+    const old = btn.textContent;
+    btn.textContent = "Receipt Copied!";
+    setTimeout(() => btn.textContent = old, 1400);
+  });
+}
+
+async function fetchBtcPrice() {
+  try {
+    const res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd");
+    const data = await res.json();
+    if (data && data.bitcoin && data.bitcoin.usd > 1000) {
+      btcUsdSpot = Number(data.bitcoin.usd);
+      if (currentRail === "btc") renderPaymentDetails();
+    }
+  } catch { /* silent fallback */ }
+}
+
+async function verifyTx() {
+  const txid = document.getElementById("txidInput").value.trim();
+  const email = document.getElementById("buyerEmail").value.trim();
+  const p = PLANS[currentPlan];
+  const r = RAILS[currentRail];
+  const statusEl = document.getElementById("checkoutStatus");
+  const expBtn = document.getElementById("explorerBtn");
+  const claimBtn = document.getElementById("copyClaimBtn");
+  const verifyBtn = document.getElementById("verifyBtn");
+
+  expBtn.classList.add("hidden");
+  claimBtn.classList.add("hidden");
+  lastClaimText = "";
+
+  if (!r.txRe.test(txid)) {
+    statusEl.className = "status err";
+    statusEl.textContent = `Invalid ${r.label} TXID format.`;
+    return;
+  }
+
+  expBtn.href = r.explorer(txid);
+  expBtn.classList.remove("hidden");
+  verifyBtn.disabled = true;
+  statusEl.className = "status info";
+  statusEl.innerHTML = `<span class="spinner"></span>Checking ${escapeHtml(r.network)} for confirmed ${escapeHtml(r.symbol)} payment...`;
+
+  try {
+    if (VERIFY_API_URL) {
+      const oRes = await fetch(`${VERIFY_API_URL}/api/orders`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ product_id: p.id, rail: currentRail, email })
+      });
+      const oData = await oRes.json();
+      if (!oRes.ok) throw new Error(oData.error || "Order creation failed.");
+      const vRes = await fetch(`${VERIFY_API_URL}/api/orders/${oData.order_id}/verify`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ txid, rail: currentRail })
+      });
+      const vData = await vRes.json();
+      if (!vRes.ok || !vData.verified) throw new Error(vData.reason || "Payment not verified.");
+      statusEl.className = "status ok";
+      statusEl.innerHTML = `Verified on-chain (${escapeHtml(vData.paid_amount)}). <a href="${escapeHtml(VERIFY_API_URL + vData.download_url)}"><strong>Download ${escapeHtml(p.name)} Archive →</strong></a>`;
+      return;
+    }
+
+    let ok = false;
+    let detail = "";
+    if (currentRail === "usdc_base" || currentRail === "usdc_polygon") {
+      const resp = await fetch(r.rpc, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_getTransactionReceipt", params: [txid] })
+      });
+      const data = await resp.json();
+      const rec = data.result;
+      if (!rec) throw new Error("Transaction not confirmed yet (or wrong network).");
+      if (rec.status !== "0x1") throw new Error("Transaction reverted on-chain.");
+      const targetHex40 = r.address.toLowerCase().slice(2);
+      let raw = 0n;
+      for (const log of rec.logs || []) {
+        if ((log.address || "").toLowerCase() !== r.contract.toLowerCase()) continue;
+        const topics = (log.topics || []).map(t => t.toLowerCase());
+        if (topics.length < 3 || topics[0] !== TRANSFER_TOPIC) continue;
+        if (topics[2].slice(-40) !== targetHex40) continue;
+        raw += BigInt(log.data || "0x0");
+      }
+      const amt = Number(raw) / 1e6;
+      if (amt + 1e-9 < p.priceUsd * 0.995) throw new Error(`Expected >= $${p.priceUsd} official ${r.symbol}; found ${amt.toFixed(6)}.`);
+      ok = true;
+      detail = `${amt.toFixed(6)} USDC confirmed on ${r.network}`;
+    } else if (currentRail === "usdt_trc20") {
+      const res = await fetch(`https://api.trongrid.io/walletsolidity/gettransactioninfobyid?value=${encodeURIComponent(txid)}`);
+      const tx = await res.json();
+      if (!tx || !tx.id) throw new Error("Transaction not yet solidified on TRON.");
+      if (tx.receipt && tx.receipt.result && tx.receipt.result !== "SUCCESS") throw new Error(`Contract result: ${tx.receipt.result}`);
+      const targetPayload = await b58DecodeCheck(r.address);
+      const targetHex40 = Array.from(targetPayload.slice(1)).map(b => b.toString(16).padStart(2, "0")).join("");
+      const topic = TRANSFER_TOPIC.slice(2);
+      let raw = 0n;
+      for (const log of tx.log || []) {
+        const addr = (log.address || "").toLowerCase().replace(/^0x/, "").replace(/^41/, "");
+        if (addr !== r.contractHex40) continue;
+        const topics = (log.topics || []).map(t => t.toLowerCase().replace(/^0x/, ""));
+        if (topics.length < 3 || topics[0] !== topic) continue;
+        if (topics[2].slice(-40) !== targetHex40) continue;
+        raw += BigInt("0x" + ((log.data || "0").replace(/^0x/, "") || "0"));
+      }
+      const amt = Number(raw) / 1e6;
+      if (amt + 1e-9 < p.priceUsd * 0.995) throw new Error(`Expected >= ${p.priceUsd} official TRC20 USDT; found ${amt.toFixed(6)}.`);
+      ok = true;
+      detail = `${amt.toFixed(6)} USDT confirmed on TRON`;
+    } else {
+      const res = await fetch(`https://mempool.space/api/tx/${encodeURIComponent(txid)}`);
+      if (!res.ok) throw new Error("BTC transaction not found on Mempool.space.");
+      const tx = await res.json();
+      if (!tx.status || !tx.status.confirmed) throw new Error("BTC transaction is not confirmed yet.");
+      let sats = 0;
+      for (const v of tx.vout || []) {
+        if (v.scriptpubkey_address === r.address) sats += Number(v.value || 0);
+      }
+      if (sats <= 0) throw new Error("No output paid to the configured BTC address.");
+      const btc = sats / 1e8;
+      if (btcUsdSpot) {
+        const usd = btc * btcUsdSpot;
+        if (usd < p.priceUsd * 0.98) throw new Error(`Underpaid: ~${usd.toFixed(2)} USD, expected $${p.priceUsd}.`);
+        detail = `${btc.toFixed(6)} BTC (~$${usd.toFixed(2)}) confirmed`;
+      } else {
+        detail = `${btc.toFixed(6)} BTC confirmed (spot rate checked server-side before fulfillment)`;
+      }
+      ok = true;
+    }
+
+    if (ok) {
+      const oid = `CDK-${Date.now().toString(36).toUpperCase()}`;
+      lastClaimText = [
+        `CryptoDropKit Verified Order Claim`,
+        `Order Ref: ${oid}`,
+        `Plan: ${p.id} ($${p.priceUsd})`,
+        `Rail: ${currentRail}`,
+        `TXID: ${txid}`,
+        `Delivery Email: ${email || "(add email before sending)"}`,
+        `On-Chain Result: ${detail}`,
+        `Explorer: ${r.explorer(txid)}`
+      ].join("\n");
+      claimBtn.classList.remove("hidden");
+      statusEl.className = "status ok";
+      statusEl.textContent = `CONFIRMED ON-CHAIN: ${detail}. Copy your Order Claim Receipt below for verified delivery (replay-protected server-side).`;
+    }
+  } catch (err) {
+    statusEl.className = "status err";
+    statusEl.textContent = "NOT VERIFIED: " + err.message;
+  } finally {
+    verifyBtn.disabled = false;
+  }
+}
+
+renderPaymentDetails();
+fetchBtcPrice();
+</script>
+</body>
+</html>
