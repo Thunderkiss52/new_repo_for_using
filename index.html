@@ -267,8 +267,8 @@ test_trc20_usdt_valid_and_spoof_rejected ... ok
 Ran 10 tests in 0.710s — OK
 
 # Deterministic v1.0.0 release SHA-256 checksums (stored outside public repo):
-dd564c2da8843e685d989372750d7742ccac37631e34e7dc58d77cfa7108e995  cryptodropkit-starter-v1.0.0.zip (68 KB)
-face8731dc005bf1d906c684e2f7a3b83f2627becffdba50d8e8262efa0ba529  cryptodropkit-pro-v1.0.0.zip (93 KB)</div>
+7de1cc9655cc01f71609e0af5cc745a84c4206deebc3ea826c3919d9914b722b  cryptodropkit-starter-v1.0.0.zip (68 KB)
+5622d86b40b0d7be184b5209373e3f200692e8dc676d7d7f0c5c7055d6836e9a  cryptodropkit-pro-v1.0.0.zip (94 KB)</div>
   </section>
 
   <section class="faq">
@@ -311,7 +311,7 @@ const RAILS = {
     symbol: "USDC",
     address: "0xca3D547c16DF6688286C9e0686D8fD5ed9B01657",
     contract: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-    rpc: "https://mainnet.base.org",
+    rpcs: ["https://base-rpc.publicnode.com", "https://mainnet.base.org", "https://1rpc.io/base"],
     txRe: /^0x[0-9a-fA-F]{64}$/,
     explorer: tx => `https://basescan.org/tx/${tx}`
   },
@@ -321,7 +321,7 @@ const RAILS = {
     symbol: "USDC",
     address: "0xca3D547c16DF6688286C9e0686D8fD5ed9B01657",
     contract: "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
-    rpc: "https://polygon-bor-rpc.publicnode.com",
+    rpcs: ["https://polygon-bor-rpc.publicnode.com", "https://1rpc.io/matic"],
     txRe: /^0x[0-9a-fA-F]{64}$/,
     explorer: tx => `https://polygonscan.com/tx/${tx}`
   },
@@ -531,13 +531,23 @@ async function verifyTx() {
     let ok = false;
     let detail = "";
     if (currentRail === "usdc_base" || currentRail === "usdc_polygon") {
-      const resp = await fetch(r.rpc, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_getTransactionReceipt", params: [txid] })
-      });
-      const data = await resp.json();
-      const rec = data.result;
+      let rec = null;
+      let lastErr = null;
+      for (const rpc of r.rpcs) {
+        try {
+          const resp = await fetch(rpc, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_getTransactionReceipt", params: [txid] })
+          });
+          if (!resp.ok) throw new Error(`RPC HTTP ${resp.status}`);
+          const data = await resp.json();
+          rec = data.result;
+          lastErr = null;
+          break;
+        } catch (e) { lastErr = e; }
+      }
+      if (lastErr) throw lastErr;
       if (!rec) throw new Error("Transaction not confirmed yet (or wrong network).");
       if (rec.status !== "0x1") throw new Error("Transaction reverted on-chain.");
       const targetHex40 = r.address.toLowerCase().slice(2);
